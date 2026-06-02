@@ -1,11 +1,12 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/livewire-starter-kit",
+    "name": "napluisman21/wc-predictor",
     "type": "project",
-    "description": "The official Laravel starter kit for Livewire.",
+    "description": "World Cup 2026 match predictor.",
     "keywords": [
         "laravel",
-        "framework"
+        "world-cup",
+        "predictor"
     ],
     "license": "MIT",
     "require": {
