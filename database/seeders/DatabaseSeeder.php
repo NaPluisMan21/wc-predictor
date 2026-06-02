@@ -21,9 +21,9 @@ class DatabaseSeeder extends Seeder
             TeamSeeder::class,
         ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        User::factory()->admin()->create([
+            'username' => 'admin',
+            'email' => 'admin@example.com',
         ]);
     }
 }
