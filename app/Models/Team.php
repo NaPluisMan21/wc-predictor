@@ -2,17 +2,16 @@
 
 namespace App\Models;
 
+use App\Enums\Group;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['name', 'code', 'group_id'])]
+#[Fillable(['name', 'code', 'group'])]
 class Team extends Model
 {
     public $timestamps = false;
 
-    public function group(): BelongsTo
-    {
-        return $this->belongsTo(Group::class);
-    }
+    protected $casts = [
+        'group' => Group::class,
+    ];
 }

@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             StageSeeder::class,
-            GroupSeeder::class,
             TeamSeeder::class,
         ]);
 

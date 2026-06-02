@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Group;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,7 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->char('code', 3)->unique();
-            $table->foreignId('group_id')->constrained();
+            $table->enum('group', Group::cases());
         });
     }
 
