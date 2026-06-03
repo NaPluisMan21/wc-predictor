@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Groups')">
-    <div class="mx-auto max-w-7xl px-1">
+    <div x-data class="mx-auto max-w-7xl px-1">
         <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
             @foreach ($groups as $group)
                 <section>
@@ -47,7 +47,10 @@
                         <table class="w-full text-sm">
                             <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
                                 @foreach ($group['fixtures'] as $fixture)
-                                    <tr class="bg-white dark:bg-zinc-800/50">
+                                    <tr
+                                        x-on:click="$dispatch('select-fixture', { id: {{ $fixture->id }} })"
+                                        class="cursor-pointer bg-white transition-colors hover:bg-zinc-50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50"
+                                    >
                                         <td class="whitespace-nowrap px-3 py-2 text-xs text-zinc-400 dark:text-zinc-500">
                                             {{ $fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
                                         </td>
@@ -83,4 +86,6 @@
             @endforeach
         </div>
     </div>
+
+    @livewire('fixture-predictions-modal')
 </x-layouts::app>
