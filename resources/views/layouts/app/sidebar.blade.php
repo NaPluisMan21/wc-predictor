@@ -19,6 +19,10 @@
                     <flux:sidebar.item icon="calendar-days" :href="route('fixtures')" :current="request()->routeIs('fixtures')" wire:navigate>
                         {{ __('Fixtures') }}
                     </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="table-cells" :href="route('groups')" :current="request()->routeIs('groups')" wire:navigate>
+                        {{ __('Groups') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
