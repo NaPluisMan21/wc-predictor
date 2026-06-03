@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FixturesController;
 use App\Http\Controllers\GroupsController;
+use App\Livewire\Predictions;
 use App\Models\Fixture;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('fixtures', FixturesController::class)->name('fixtures');
 
     Route::get('groups', GroupsController::class)->name('groups');
+
+    Route::livewire('predictions', Predictions::class)->name('predictions');
 });
 
 require __DIR__.'/settings.php';

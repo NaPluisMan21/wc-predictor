@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Livewire;
+
+use App\Models\Fixture;
+use App\Models\Prediction;
+use App\Models\Stage;
+use Flux\Flux;
+use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\Layout;
+use Livewire\Component;
+
+#[Layout('layouts.app', ['title' => 'Predictions'])]
+class Predictions extends Component
+{
+    /** @var array<int, array{home_score: int|null, away_score: int|null}> */
+    public array $predictions = [];
+
+    public function mount(): void
+    {
+        foreach (Fixture::pluck('id') as $fixtureId) {
+            $this->predictions[$fixtureId] = ['home_score' => null, 'away_score' => null];
+        }
+
+        foreach (Auth::user()->predictions as $prediction) {
+            $this->predictions[$prediction->fixture_id] = [
+                'home_score' => $prediction->home_score,
+                'away_score' => $prediction->away_score,
+                'points' => $prediction->points,
+            ];
+        }
+    }
+
+    #[Computed]
+    public function stages()
+    {
+        return Stage::orderBy('sort_order')
+            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at')])
+            ->get();
+    }
+
+    public function save(): void
+    {
+        $this->validate([
+            'predictions.*.home_score' => ['nullable', 'integer', 'min:0', 'max:99'],
+            'predictions.*.away_score' => ['nullable', 'integer', 'min:0', 'max:99'],
+        ]);
+
+        $openFixtureIds = Fixture::where('kickoff_at', '>', now())->pluck('id')->all();
+
+        $data = [];
+
+        foreach ($this->predictions as $fixtureId => $scores) {
+            if (! in_array((int) $fixtureId, $openFixtureIds)) {
+                continue;
+            }
+
+            if ($scores['home_score'] === null || $scores['away_score'] === null) {
+                continue;
+            }
+
+            $data[] = [
+                'user_id' => Auth::id(),
+                'fixture_id' => (int) $fixtureId,
+                'home_score' => (int) $scores['home_score'],
+                'away_score' => (int) $scores['away_score'],
+            ];
+        }
+
+        if (empty($data)) {
+            return;
+        }
+
+        Prediction::upsert($data, ['user_id', 'fixture_id'], ['home_score', 'away_score']);
+
+        Flux::toast(variant: 'success', text: __('Predictions saved.'));
+    }
+}

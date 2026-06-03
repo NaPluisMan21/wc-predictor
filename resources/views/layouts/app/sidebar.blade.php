@@ -23,6 +23,10 @@
                     <flux:sidebar.item icon="table-cells" :href="route('groups')" :current="request()->routeIs('groups')" wire:navigate>
                         {{ __('Groups') }}
                     </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="pencil-square" :href="route('predictions')" :current="request()->routeIs('predictions')" wire:navigate>
+                        {{ __('Predictions') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
