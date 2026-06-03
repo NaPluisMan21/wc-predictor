@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->string('name')->unique();
             $table->char('code', 3)->unique();
+            $table->char('iso_code', 6)->unique();
             $table->enum('group', Group::cases());
         });
     }

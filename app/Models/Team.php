@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'code', 'group'])]
+#[Fillable(['name', 'code', 'iso_code', 'group'])]
 class Team extends Model
 {
     public $timestamps = false;
