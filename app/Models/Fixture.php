@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+#[Fillable(['stage_id', 'home_team_id', 'away_team_id', 'kickoff_at', 'home_score', 'away_score'])]
+class Fixture extends Model
+{
+    protected function casts(): array
+    {
+        return [
+            'kickoff_at' => 'datetime',
+            'home_score' => 'integer',
+            'away_score' => 'integer',
+        ];
+    }
+
+    public function stage(): BelongsTo
+    {
+        return $this->belongsTo(Stage::class);
+    }
+
+    public function homeTeam(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'home_team_id');
+    }
+
+    public function awayTeam(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'away_team_id');
+    }
+}

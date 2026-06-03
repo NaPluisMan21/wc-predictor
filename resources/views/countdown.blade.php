@@ -42,11 +42,11 @@
             <div class="unit"><span class="value" id="seconds">--</span><span class="label">Seconds</span></div>
         </div>
 
-        <p class="kickoff">Kickoff: June 11, 2026 · 21:00</p>
+        <p class="kickoff">Kickoff: {{ $kickoff?->timezone('Europe/Amsterdam')->format('F j, Y · H:i') ?? 'TBD' }} (CEST)</p>
 
         <script>
             (function () {
-                const kickoff = new Date("2026-06-11T19:00:00Z").getTime();
+                const kickoff = new Date("{{ $kickoff?->toIsoString() ?? '' }}").getTime();
                 const countdown = document.getElementById("countdown");
                 const fields = {
                     days: document.getElementById("days"),

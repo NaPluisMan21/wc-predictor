@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\Group;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 #[Fillable(['name', 'code', 'group'])]
@@ -11,7 +12,18 @@ class Team extends Model
 {
     public $timestamps = false;
 
-    protected $casts = [
-        'group' => Group::class,
-    ];
+    protected function casts(): array
+    {
+        return [
+            'group' => Group::class,
+        ];
+    }
+
+    public function fixtures(): Builder
+    {
+        return Fixture::where(fn ($q) => $q
+            ->where('home_team_id', $this->id)
+            ->orWhere('away_team_id', $this->id)
+        );
+    }
 }

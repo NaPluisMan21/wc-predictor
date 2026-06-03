@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             StageSeeder::class,
             TeamSeeder::class,
+            FixtureSeeder::class,
         ]);
 
         User::factory()->admin()->create([
