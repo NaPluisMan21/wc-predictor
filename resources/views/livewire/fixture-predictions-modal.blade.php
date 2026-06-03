@@ -11,13 +11,33 @@
                             @endif
                         </div>
 
-                        <span class="text-center font-mono text-xl font-bold text-zinc-700 dark:text-zinc-300">
-                            @if ($this->fixture->home_score !== null && $this->fixture->away_score !== null)
-                                {{ $this->fixture->home_score }}–{{ $this->fixture->away_score }}
-                            @else
-                                –
-                            @endif
-                        </span>
+                        @if ($editingScore)
+                            <div class="flex items-center gap-1">
+                                <input
+                                    type="number"
+                                    min="0"
+                                    max="99"
+                                    wire:model="homeScore"
+                                    class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                />
+                                <span class="text-zinc-400">–</span>
+                                <input
+                                    type="number"
+                                    min="0"
+                                    max="99"
+                                    wire:model="awayScore"
+                                    class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                />
+                            </div>
+                        @else
+                            <span class="text-center font-mono text-xl font-bold text-zinc-700 dark:text-zinc-300">
+                                @if ($this->fixture->home_score !== null && $this->fixture->away_score !== null)
+                                    {{ $this->fixture->home_score }}–{{ $this->fixture->away_score }}
+                                @else
+                                    –
+                                @endif
+                            </span>
+                        @endif
 
                         <div class="flex items-center justify-start gap-2">
                             @if ($this->fixture->awayTeam)
@@ -27,9 +47,6 @@
                         </div>
                     </div>
 
-                    <flux:text>
-                        {{ $this->fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M Y · H:i') }} CEST
-                    </flux:text>
                 </div>
 
                 @if ($this->fixture->predictions->isEmpty())
@@ -61,6 +78,19 @@
                             @endforeach
                         </tbody>
                     </table>
+                @endif
+
+                @if (auth()->user()->isAdmin() && $this->fixture->kickoff_at <= now())
+                    <div class="flex justify-end border-t border-zinc-100 pt-4 dark:border-zinc-700">
+                        @if ($editingScore)
+                            <div class="flex gap-2">
+                                <flux:button variant="ghost" wire:click="$set('editingScore', false)">Cancel</flux:button>
+                                <flux:button variant="primary" wire:click="saveScore">Save score</flux:button>
+                            </div>
+                        @else
+                            <flux:button variant="ghost" icon="pencil-square" wire:click="startEditingScore">Edit score</flux:button>
+                        @endif
+                    </div>
                 @endif
             </div>
         @endif
