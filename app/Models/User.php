@@ -58,6 +58,11 @@ class User extends Authenticatable
         return $this->hasMany(Prediction::class);
     }
 
+    public function answers(): HasMany
+    {
+        return $this->hasMany(Answer::class);
+    }
+
     public function unpredictedFixturesCount(): int
     {
         return Fixture::query()

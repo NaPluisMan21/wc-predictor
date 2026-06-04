@@ -6,6 +6,7 @@ use App\Enums\TeamGroup;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'code', 'iso_code', 'group'])]
 class Team extends Model
@@ -17,6 +18,11 @@ class Team extends Model
         return [
             'group' => TeamGroup::class,
         ];
+    }
+
+    public function players(): HasMany
+    {
+        return $this->hasMany(Player::class);
     }
 
     public function fixtures(): Builder

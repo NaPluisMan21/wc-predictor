@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             StageSeeder::class,
             TeamSeeder::class,
+            PlayerSeeder::class,
             FixtureSeeder::class,
         ]);
 
