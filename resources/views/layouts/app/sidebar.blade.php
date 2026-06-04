@@ -10,25 +10,7 @@
                 <flux:sidebar.collapse class="lg:hidden" />
             </flux:sidebar.header>
 
-            <flux:sidebar.nav>
-                <flux:sidebar.group class="grid">
-                    <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
-                    </flux:sidebar.item>
-
-                    <flux:sidebar.item icon="calendar-days" :href="route('fixtures')" :current="request()->routeIs('fixtures')" wire:navigate>
-                        {{ __('Fixtures') }}
-                    </flux:sidebar.item>
-
-                    <flux:sidebar.item icon="table-cells" :href="route('groups')" :current="request()->routeIs('groups')" wire:navigate>
-                        {{ __('Groups') }}
-                    </flux:sidebar.item>
-
-                    <flux:sidebar.item icon="pencil-square" :href="route('predictions')" :current="request()->routeIs('predictions')" wire:navigate>
-                        {{ __('Predictions') }}
-                    </flux:sidebar.item>
-                </flux:sidebar.group>
-            </flux:sidebar.nav>
+            @livewire('sidebar-nav')
 
             <flux:spacer />
 

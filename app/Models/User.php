@@ -58,6 +58,16 @@ class User extends Authenticatable
         return $this->hasMany(Prediction::class);
     }
 
+    public function unpredictedFixturesCount(): int
+    {
+        return Fixture::query()
+            ->whereNotNull('home_team_id')
+            ->whereNotNull('away_team_id')
+            ->where('kickoff_at', '>', now())
+            ->whereDoesntHave('predictions', fn ($q) => $q->where('user_id', $this->id))
+            ->count();
+    }
+
     #[Scope]
     protected function visible(Builder $query): void
     {

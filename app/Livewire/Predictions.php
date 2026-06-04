@@ -74,6 +74,8 @@ class Predictions extends Component
 
         Prediction::upsert($data, ['user_id', 'fixture_id'], ['home_score', 'away_score']);
 
+        $this->dispatch('prediction-saved');
+
         Flux::toast(variant: 'success', text: __('Predictions saved.'));
     }
 }
