@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Enums\Group;
+use App\Enums\TeamGroup;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -15,7 +15,7 @@ class Team extends Model
     protected function casts(): array
     {
         return [
-            'group' => Group::class,
+            'group' => TeamGroup::class,
         ];
     }
 

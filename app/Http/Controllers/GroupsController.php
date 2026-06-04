@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\Group;
+use App\Enums\TeamGroup;
 use App\Enums\StageCode;
 use App\Models\Fixture;
 use App\Models\Stage;
@@ -23,7 +23,7 @@ class GroupsController extends Controller
 
         $teamsByGroup = Team::all()->groupBy(fn ($t) => $t->group->value);
 
-        $groups = collect(Group::cases())->map(function ($group) use ($fixtures, $teamsByGroup) {
+        $groups = collect(TeamGroup::cases())->map(function ($group) use ($fixtures, $teamsByGroup) {
             $groupFixtures = $fixtures->filter(fn ($f) => $f->homeTeam?->group === $group);
 
             $standings = ($teamsByGroup[$group->value] ?? collect())->map(function ($team) use ($groupFixtures) {

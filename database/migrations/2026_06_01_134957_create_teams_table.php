@@ -1,6 +1,6 @@
 <?php
 
-use App\Enums\Group;
+use App\Enums\TeamGroup;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('name')->unique();
             $table->char('code', 3)->unique();
             $table->char('iso_code', 6)->unique();
-            $table->enum('group', Group::cases());
+            $table->enum('group', TeamGroup::cases());
         });
     }
 

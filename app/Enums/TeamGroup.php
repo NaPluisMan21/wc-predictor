@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum Group: string
+enum TeamGroup: string
 {
     case A = 'A';
     case B = 'B';
