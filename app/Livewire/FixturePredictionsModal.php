@@ -27,11 +27,8 @@ class FixturePredictionsModal extends Component
 
         return Fixture::with(['homeTeam', 'awayTeam'])
             ->with(['predictions' => function ($query) {
-                $query->with('user');
-
-                if (! auth()->user()->show_ai_predictions) {
-                    $query->whereHas('user', fn ($q) => $q->where('is_ai', false));
-                }
+                $query->with('user')
+                    ->whereHas('user', fn ($q) => $q->visible());
             }])
             ->find($this->fixtureId);
     }

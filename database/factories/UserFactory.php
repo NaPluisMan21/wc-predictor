@@ -55,6 +55,16 @@ class UserFactory extends Factory
     }
 
     /**
+     * Indicate that the user is an AI participant.
+     */
+    public function ai(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_ai' => true,
+        ]);
+    }
+
+    /**
      * Indicate that the model has two-factor authentication configured.
      */
     public function withTwoFactor(): static {}

@@ -38,10 +38,15 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-700 dark:text-zinc-300">
+                                @php
+                                    $predHome = $predictions[$fixture->id]['home_score'] ?? null;
+                                    $predAway = $predictions[$fixture->id]['away_score'] ?? null;
+                                    $isPerfect = $fixture->isPerfectScore($predHome, $predAway);
+                                @endphp
+                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-700 dark:text-zinc-300" @style(['color: var(--color-perfect)' => $isPerfect])>
                                     @if ($locked)
-                                        @if ($predictions[$fixture->id]['home_score'] !== null && $predictions[$fixture->id]['away_score'] !== null)
-                                            {{ $predictions[$fixture->id]['home_score'] }}–{{ $predictions[$fixture->id]['away_score'] }}
+                                        @if ($predHome !== null && $predAway !== null)
+                                            {{ $predHome }}–{{ $predAway }}
                                         @else
                                             —
                                         @endif

@@ -11,9 +11,14 @@
         </flux:radio.group>
 
         <div class="mt-6 border-t border-zinc-200 pt-6 dark:border-zinc-700">
-            <flux:heading class="mb-1">{{ __('Participants') }}</flux:heading>
-            <flux:subheading class="mb-4">{{ __('Control which participants appear in predictions and the leaderboard') }}</flux:subheading>
-            <flux:switch wire:model.live="showAiPredictions" :label="__('Show AI participants')" :description="__('See how the AIs stack up against your predictions')" />
+            <flux:field variant="inline">
+                <flux:label class="flex items-center gap-1.5">
+                    {{ __('Show AI players') }}
+                    <flux:icon.sparkles class="ai-sparkle size-3.5 text-purple-400" />
+                </flux:label>
+                <flux:description>{{ __('See how the AIs stack up against your predictions') }}</flux:description>
+                <flux:switch wire:model.live="showAiPredictions" />
+            </flux:field>
         </div>
     </x-settings.layout>
 </section>

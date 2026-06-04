@@ -29,23 +29,9 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $aiUsers = collect([
-            User::firstOrCreate(
-                ['email' => 'chatgpt@ai.local'],
-                [
-                    'username' => 'ChatGPT',
-                    'email_verified_at' => now(),
-                    'is_ai' => true,
-                ]
-            ),
-            User::firstOrCreate(
-                ['email' => 'claude@ai.local'],
-                [
-                    'username' => 'Claude',
-                    'email_verified_at' => now(),
-                    'is_ai' => true,
-                ]
-            ),
-        ]);
+            ['username' => 'ChatGPT', 'email' => 'chatgpt@ai.local'],
+            ['username' => 'Claude', 'email' => 'claude@ai.local'],
+        ])->map(fn (array $attributes) => User::factory()->ai()->create($attributes));
 
         $fixtureIds = Fixture::pluck('id');
         foreach ($aiUsers as $aiUser) {

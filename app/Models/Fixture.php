@@ -19,6 +19,20 @@ class Fixture extends Model
         ];
     }
 
+    public function isPerfectScore(int|string|null $homeScore, int|string|null $awayScore): bool
+    {
+        if ($this->home_score === null || $this->away_score === null) {
+            return false;
+        }
+
+        if (! is_numeric($homeScore) || ! is_numeric($awayScore)) {
+            return false;
+        }
+
+        return (int) $homeScore === $this->home_score
+            && (int) $awayScore === $this->away_score;
+    }
+
     public function stage(): BelongsTo
     {
         return $this->belongsTo(Stage::class);
