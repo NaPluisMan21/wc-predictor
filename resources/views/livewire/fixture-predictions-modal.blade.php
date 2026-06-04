@@ -18,7 +18,7 @@
                                     min="0"
                                     max="99"
                                     wire:model="homeScore"
-                                    class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                 />
                                 <span class="text-zinc-400">–</span>
                                 <input
@@ -26,11 +26,11 @@
                                     min="0"
                                     max="99"
                                     wire:model="awayScore"
-                                    class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                 />
                             </div>
                         @else
-                            <span class="text-center font-mono text-xl font-bold text-zinc-700 dark:text-zinc-300">
+                            <span class="text-center font-mono text-xl font-bold text-zinc-300">
                                 @if ($this->fixture->home_score !== null && $this->fixture->away_score !== null)
                                     {{ $this->fixture->home_score }}–{{ $this->fixture->away_score }}
                                 @else
@@ -54,13 +54,13 @@
                 @else
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-200 text-left text-xs font-medium uppercase text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                            <tr class="border-b border-zinc-700 text-left text-xs font-medium uppercase text-zinc-400">
                                 <th class="pb-2">Player</th>
                                 <th class="pb-2 text-center">Prediction</th>
                                 <th class="pb-2 text-center">Pts</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        <tbody class="divide-y divide-zinc-800">
                             @foreach ($this->fixture->predictions->sortBy('user.username') as $prediction)
                                 @php
                                     $isPerfect = $this->fixture->isPerfectScore($prediction->home_score, $prediction->away_score);
@@ -84,7 +84,7 @@
                 @endif
 
                 @if (auth()->user()->isAdmin() && $this->fixture->kickoff_at <= now())
-                    <div class="flex justify-end border-t border-zinc-100 pt-4 dark:border-zinc-700">
+                    <div class="flex justify-end border-t border-zinc-700 pt-4">
                         @if ($editingScore)
                             <div class="flex gap-2">
                                 <flux:button variant="ghost" wire:click="$set('editingScore', false)">Cancel</flux:button>

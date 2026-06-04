@@ -3,10 +3,10 @@
         <section>
             <flux:heading size="xl" class="mb-4">{{ $stage->code->label() }}</flux:heading>
 
-            <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-700">
+            <div class="overflow-x-auto rounded-lg border border-zinc-700">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-zinc-200 bg-zinc-50 text-left text-xs font-medium uppercase text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                        <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                             <th class="px-4 py-3">Kickoff (CEST)</th>
                             @if ($stage->code->isGroupStage())
                                 <th class="px-4 py-3">Group</th>
@@ -18,11 +18,11 @@
                             <th class="px-4 py-3 text-center">Pts</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                    <tbody class="divide-y divide-zinc-800">
                         @foreach ($stage->fixtures as $fixture)
                             @php $locked = $fixture->kickoff_at <= now(); @endphp
-                            <tr class="bg-white dark:bg-zinc-800/50">
-                                <td class="whitespace-nowrap px-4 py-3 text-zinc-500 dark:text-zinc-400">
+                            <tr class="bg-zinc-800/50">
+                                <td class="whitespace-nowrap px-4 py-3 text-zinc-400">
                                     {{ $fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
                                 </td>
                                 @if ($stage->code->isGroupStage())
@@ -43,7 +43,7 @@
                                     $predAway = $predictions[$fixture->id]['away_score'] ?? null;
                                     $isPerfect = $fixture->isPerfectScore($predHome, $predAway);
                                 @endphp
-                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-700 dark:text-zinc-300" @style(['color: var(--color-perfect)' => $isPerfect])>
+                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300" @style(['color: var(--color-perfect)' => $isPerfect])>
                                     @if ($locked)
                                         @if ($predHome !== null && $predAway !== null)
                                             {{ $predHome }}–{{ $predAway }}
@@ -57,7 +57,7 @@
                                                 min="0"
                                                 max="99"
                                                 wire:model="predictions.{{ $fixture->id }}.home_score"
-                                                class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                                class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                             />
                                             <span class="text-zinc-400">–</span>
                                             <input
@@ -65,7 +65,7 @@
                                                 min="0"
                                                 max="99"
                                                 wire:model="predictions.{{ $fixture->id }}.away_score"
-                                                class="w-12 rounded border border-zinc-300 bg-white px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none dark:border-zinc-600 dark:bg-zinc-900"
+                                                class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                             />
                                         </div>
                                     @endif
@@ -78,7 +78,7 @@
                                         {{ $fixture->awayTeam?->name ?? 'TBD' }}
                                     </div>
                                 </td>
-                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-700 dark:text-zinc-300">
+                                <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300">
                                     @if ($fixture->home_score !== null && $fixture->away_score !== null)
                                         {{ $fixture->home_score }}–{{ $fixture->away_score }}
                                     @else

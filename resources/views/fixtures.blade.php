@@ -4,10 +4,10 @@
             <section>
                 <flux:heading size="xl" class="mb-4">{{ $stage->code->label() }}</flux:heading>
 
-                <div class="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-700">
+                <div class="overflow-x-auto rounded-lg border border-zinc-700">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-zinc-200 bg-zinc-50 text-left text-xs font-medium uppercase text-zinc-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-400">
+                            <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                                 <th class="px-4 py-3">Kickoff (CEST)</th>
                                 @if ($stage->code->isGroupStage())
                                     <th class="px-4 py-3">Group</th>
@@ -17,13 +17,13 @@
                                 <th class="px-4 py-3">Away</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                        <tbody class="divide-y divide-zinc-800">
                             @foreach ($stage->fixtures as $fixture)
                                 <tr
                                     x-on:click="$dispatch('select-fixture', { id: {{ $fixture->id }} })"
-                                    class="cursor-pointer bg-white transition-colors hover:bg-zinc-50 dark:bg-zinc-800/50 dark:hover:bg-zinc-700/50"
+                                    class="cursor-pointer bg-zinc-800/50 transition-colors hover:bg-zinc-700/50"
                                 >
-                                    <td class="whitespace-nowrap px-4 py-3 text-zinc-500 dark:text-zinc-400">
+                                    <td class="whitespace-nowrap px-4 py-3 text-zinc-400">
                                         {{ $fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
                                     </td>
                                     @if ($stage->code->isGroupStage())
@@ -39,7 +39,7 @@
                                             @endif
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-700 dark:text-zinc-300">
+                                    <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300">
                                         @if ($fixture->home_score !== null && $fixture->away_score !== null)
                                             {{ $fixture->home_score }}–{{ $fixture->away_score }}
                                         @else
