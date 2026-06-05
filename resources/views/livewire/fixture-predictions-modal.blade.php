@@ -1,5 +1,5 @@
 <div x-on:select-fixture.window="$wire.open($event.detail.id)">
-    <flux:modal name="fixture-predictions" class="md:w-[600px]">
+    <flux:modal name="fixture-predictions" class="md:w-[680px]">
         @if ($this->fixture)
             <div class="space-y-6">
                 <div class="flex flex-col items-center gap-1 text-center">

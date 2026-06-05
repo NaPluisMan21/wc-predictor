@@ -14,6 +14,14 @@
 
             <flux:spacer />
 
+            <flux:sidebar.nav>
+                <flux:modal.trigger name="rules-scoring">
+                    <flux:sidebar.item icon="book-open-text">
+                        {{ __('Rules & Scoring') }}
+                    </flux:sidebar.item>
+                </flux:modal.trigger>
+            </flux:sidebar.nav>
+
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->username" />
         </flux:sidebar>
 
@@ -78,6 +86,8 @@
         </flux:header>
 
         {{ $slot }}
+
+        <x-rules-modal />
 
         @persist('toast')
             <flux:toast.group>
