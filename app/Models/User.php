@@ -9,12 +9,13 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-#[Fillable(['username', 'email', 'password', 'is_ai', 'show_ai_predictions'])]
+#[Fillable(['username', 'email', 'password', 'is_ai', 'show_ai_predictions', 'champion_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -53,6 +54,11 @@ class User extends Authenticatable
         return Str::substr($this->username, 0, 1);
     }
 
+    public function champion(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'champion_id');
+    }
+
     public function predictions(): HasMany
     {
         return $this->hasMany(Prediction::class);
@@ -70,6 +76,13 @@ class User extends Authenticatable
             ->whereNotNull('away_team_id')
             ->where('kickoff_at', '>', now())
             ->whereDoesntHave('predictions', fn ($q) => $q->where('user_id', $this->id))
+            ->count();
+    }
+
+    public function unansweredQuestionsCount(): int
+    {
+        return Question::where('lock_at', '>', now())
+            ->whereDoesntHave('answers', fn ($q) => $q->where('user_id', $this->id))
             ->count();
     }
 

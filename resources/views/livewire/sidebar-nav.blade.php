@@ -15,5 +15,9 @@
         <flux:sidebar.item icon="pencil-square" :href="route('predictions')" :current="request()->routeIs('predictions')" :badge="$unpredictedCount ?: null" badge:color="red" wire:navigate>
             {{ __('Predictions') }}
         </flux:sidebar.item>
+
+        <flux:sidebar.item icon="question-mark-circle" :href="route('questions')" :current="request()->routeIs('questions')" :badge="$unansweredCount ?: null" badge:color="red" wire:navigate>
+            {{ __('Questions') }}
+        </flux:sidebar.item>
     </flux:sidebar.group>
 </flux:sidebar.nav>

@@ -14,11 +14,13 @@ return new class extends Migration
     {
         Schema::create('questions', function (Blueprint $table) {
             $table->id();
+            $table->string('key')->unique();
+            $table->string('name');
             $table->enum('type', QuestionType::cases());
             $table->string('question');
             $table->unsignedTinyInteger('points');
             $table->timestamp('lock_at');
-            $table->date('points_awarded_at');
+            $table->date('points_awarded_at')->nullable();
             $table->timestamps();
         });
     }

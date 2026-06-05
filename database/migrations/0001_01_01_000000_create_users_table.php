@@ -20,6 +20,7 @@ return new class extends Migration
             $table->boolean('is_admin')->default(false);
             $table->boolean('is_ai')->default(false);
             $table->boolean('show_ai_predictions')->default(false);
+            $table->foreignId('champion_id')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

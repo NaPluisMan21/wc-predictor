@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             TeamSeeder::class,
             PlayerSeeder::class,
             FixtureSeeder::class,
+            QuestionSeeder::class,
         ]);
 
         User::factory()->admin()->create([

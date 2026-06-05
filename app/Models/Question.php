@@ -7,9 +7,14 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['type', 'question', 'points', 'lock_at', 'points_awarded_at'])]
+#[Fillable(['key', 'name', 'type', 'question', 'points', 'lock_at', 'points_awarded_at'])]
 class Question extends Model
 {
+    public static function champion(): ?static
+    {
+        return static::where('key', 'champion')->first();
+    }
+
     public function answers(): HasMany
     {
         return $this->hasMany(Answer::class);

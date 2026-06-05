@@ -14,6 +14,7 @@ class Leaderboard extends Component
     {
         return User::visible()
             ->withSum('predictions', 'points')
+            ->with('champion')
             ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
             ->orderByDesc('predictions_sum_points')
             ->orderBy('username')
@@ -23,7 +24,10 @@ class Leaderboard extends Component
     #[Computed]
     public function players(): Collection
     {
-        return User::visible()->oldest()->get();
+        return User::visible()
+            ->with('champion')
+            ->oldest()
+            ->get();
     }
 
     public function render()

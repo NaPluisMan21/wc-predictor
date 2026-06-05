@@ -19,6 +19,10 @@ return new class extends Migration
             $table->char('iso_code', 6)->unique();
             $table->enum('group', TeamGroup::cases());
         });
+
+        Schema::table('users', function (Blueprint $table) {
+            $table->foreign('champion_id')->references('id')->on('teams')->nullOnDelete();
+        });
     }
 
     /**
@@ -26,6 +30,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::table('users', function (Blueprint $table) {
+            $table->dropForeign(['champion_id']);
+        });
+
         Schema::dropIfExists('teams');
     }
 };
