@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -15,7 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-#[Fillable(['username', 'email', 'password', 'is_ai', 'show_ai_predictions', 'champion_id'])]
+#[Fillable(['username', 'email', 'password', 'is_ai', 'status', 'show_ai_predictions', 'champion_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -34,6 +35,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_admin' => 'boolean',
             'is_ai' => 'boolean',
+            'status' => UserStatus::class,
             'show_ai_predictions' => 'boolean',
         ];
     }
@@ -44,6 +46,11 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->is_admin;
+    }
+
+    public function isApproved(): bool
+    {
+        return $this->status === UserStatus::Approved;
     }
 
     /**
@@ -89,6 +96,8 @@ class User extends Authenticatable
     #[Scope]
     protected function visible(Builder $query): void
     {
-        $query->when(! auth()->user()?->show_ai_predictions, fn ($q) => $q->where('is_ai', false));
+        $query
+            ->when(! auth()->user()?->show_ai_predictions, fn ($q) => $q->where('is_ai', false))
+            ->where('status', UserStatus::Approved);
     }
 }

@@ -1,4 +1,10 @@
-<div class="flex flex-col gap-4">
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-4 px-1">
+    @if (auth()->user()?->status === \App\Enums\UserStatus::Pending)
+        <div class="rounded-lg border border-yellow-700/30 bg-yellow-900/10 px-4 py-3 text-sm text-yellow-400">
+            Your account is pending admin approval
+        </div>
+    @endif
+
     @if ($this->entries->isNotEmpty())
         <flux:heading size="xl">Leaderboard</flux:heading>
 

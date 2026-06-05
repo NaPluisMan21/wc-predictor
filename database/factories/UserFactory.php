@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserStatus;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -51,6 +52,7 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_admin' => true,
+            'status' => UserStatus::Approved,
         ]);
     }
 
@@ -61,6 +63,16 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_ai' => true,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is approved for the leaderboard.
+     */
+    public function approved(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => UserStatus::Approved,
         ]);
     }
 
