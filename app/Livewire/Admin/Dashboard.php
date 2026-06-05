@@ -5,7 +5,6 @@ namespace App\Livewire\Admin;
 use App\Actions\ScoreMatch;
 use App\Enums\UserStatus;
 use App\Models\Fixture;
-use App\Models\Stage;
 use App\Models\User;
 use Flux\Flux;
 use Illuminate\Database\Eloquent\Collection;
@@ -41,19 +40,15 @@ class Dashboard extends Component
     }
 
     #[Computed]
-    public function stages()
+    public function fixtures(): Collection
     {
-        return Stage::orderBy('sort_order')
-            ->with(['fixtures' => fn ($q) => $q
-                ->where('kickoff_at', '<=', now())
-                ->where(function ($q) {
-                    $q->whereNull('home_score')->orWhereNull('away_score');
-                })
-                ->with(['homeTeam', 'awayTeam'])
-                ->orderBy('kickoff_at'),
-            ])
-            ->get()
-            ->filter(fn ($stage) => $stage->fixtures->isNotEmpty());
+        return Fixture::where('kickoff_at', '<=', now())
+            ->where(function ($q) {
+                $q->whereNull('home_score')->orWhereNull('away_score');
+            })
+            ->with(['homeTeam', 'awayTeam'])
+            ->orderBy('kickoff_at')
+            ->get();
     }
 
     public function save(): void
