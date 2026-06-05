@@ -1,7 +1,5 @@
 <div class="mx-auto flex max-w-2xl flex-col gap-4 px-1">
-    <flux:heading size="xl">{{ __('Questions') }}</flux:heading>
-
-    @foreach ($this->questions as $question)
+@foreach ($this->questions as $question)
         @php $locked = $question->lock_at->isPast(); @endphp
 
         <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 p-5" wire:key="{{ $question->id }}">

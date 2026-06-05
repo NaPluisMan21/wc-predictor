@@ -1,6 +1,4 @@
 <div class="mx-auto flex max-w-4xl flex-col gap-8 px-1">
-    <flux:heading size="xl">{{ __('Admin Dashboard') }}</flux:heading>
-
     <section>
         <flux:heading size="xl" class="mb-4">{{ __('Match Scores') }}</flux:heading>
 
