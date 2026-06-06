@@ -1,0 +1,37 @@
+# Installed/built fresh inside the image
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+
+# Runtime data — storage skeleton is recreated in the Dockerfile; never ship dev logs/uploads
+/storage
+
+# Stale compiled manifests (list dev-only providers like Boost); regenerated via package:discover
+/bootstrap/cache/*.php
+
+# Secrets & local env
+.env
+.env.*
+!.env.production.example
+
+# VCS / tooling / tests
+.git
+.gitignore
+.gitattributes
+/tests
+/.github
+/.claude
+.phpunit.cache
+.phpunit.result.cache
+phpunit.xml
+/.idea
+/.vscode
+/.zed
+/.fleet
+
+# Docker artifacts themselves
+Dockerfile
+.dockerignore
+compose.yaml
