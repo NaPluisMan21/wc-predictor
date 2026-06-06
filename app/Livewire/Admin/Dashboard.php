@@ -3,7 +3,9 @@
 namespace App\Livewire\Admin;
 
 use App\Actions\ScoreMatch;
+use App\Enums\FeedbackStatus;
 use App\Enums\UserStatus;
+use App\Models\Feedback;
 use App\Models\Fixture;
 use App\Models\User;
 use Flux\Flux;
@@ -36,6 +38,15 @@ class Dashboard extends Component
     {
         return User::where('status', UserStatus::Pending)
             ->oldest()
+            ->get();
+    }
+
+    #[Computed]
+    public function feedback(): Collection
+    {
+        return Feedback::where('status', FeedbackStatus::Open)
+            ->with('user')
+            ->latest()
             ->get();
     }
 
@@ -103,5 +114,14 @@ class Dashboard extends Component
         $user->update(['status' => UserStatus::Rejected]);
         unset($this->pendingUsers);
         Flux::toast(variant: 'success', text: "{$user->username} rejected.");
+    }
+
+    public function handle(int $feedbackId): void
+    {
+        abort_unless(auth()->user()->isAdmin(), 403);
+        $feedback = Feedback::findOrFail($feedbackId);
+        $feedback->update(['status' => FeedbackStatus::Handled]);
+        unset($this->feedback);
+        Flux::toast(variant: 'success', text: __('Feedback marked as handled.'));
     }
 }

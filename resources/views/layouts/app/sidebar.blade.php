@@ -15,6 +15,12 @@
             <flux:spacer />
 
             <flux:sidebar.nav>
+                <flux:modal.trigger name="feedback">
+                    <flux:sidebar.item icon="bug-ant">
+                        {{ __('Report a bug') }}
+                    </flux:sidebar.item>
+                </flux:modal.trigger>
+
                 <flux:modal.trigger name="rules-scoring">
                     <flux:sidebar.item icon="book-open-text">
                         {{ __('Rules & Scoring') }}
@@ -88,6 +94,8 @@
         {{ $slot }}
 
         <x-rules-modal />
+
+        @livewire('feedback-modal')
 
         @persist('toast')
             <flux:toast.group>
