@@ -34,14 +34,12 @@
             </flux:table>
         </div>
 
-        <flux:separator />
-
         <div class="space-y-2">
             <flux:heading size="sm">Prize</flux:heading>
             <flux:table>
                 <flux:table.columns>
                     <flux:table.column>Place</flux:table.column>
-                    <flux:table.column align="end">Share</flux:table.column>
+                    <flux:table.column align="end">Price</flux:table.column>
                 </flux:table.columns>
                 <flux:table.rows>
                     @foreach (config('predictor.prize_pool.places') as $place)
