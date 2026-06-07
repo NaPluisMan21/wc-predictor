@@ -9,13 +9,16 @@ use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts.app', ['title' => 'Predictions'])]
 class Predictions extends Component
 {
-    /** @var array<int, array{home_score: int|null, away_score: int|null}> */
     public array $predictions = [];
+
+    #[Url]
+    public string $tab = 'predict';
 
     public function mount(): void
     {
@@ -38,6 +41,24 @@ class Predictions extends Component
         return Stage::orderBy('sort_order')
             ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at')])
             ->get();
+    }
+
+    #[Computed]
+    public function visibleStages()
+    {
+        $editable = $this->tab === 'predict';
+
+        return $this->stages
+            ->map(function (Stage $stage) use ($editable) {
+                $stage = clone $stage;
+                $stage->setRelation('fixtures', $stage->fixtures->filter(
+                    fn (Fixture $fixture) => $fixture->kickoff_at->isFuture() === $editable
+                )->values());
+
+                return $stage;
+            })
+            ->filter(fn (Stage $stage) => $stage->fixtures->isNotEmpty())
+            ->values();
     }
 
     public function save(): void

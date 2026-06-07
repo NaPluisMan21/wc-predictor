@@ -31,11 +31,7 @@
                             </div>
                         @else
                             <span class="text-center font-mono text-xl font-bold text-zinc-300">
-                                @if ($this->fixture->home_score !== null && $this->fixture->away_score !== null)
-                                    {{ $this->fixture->home_score }}–{{ $this->fixture->away_score }}
-                                @else
-                                    –
-                                @endif
+                                <x-fixture.score :fixture="$this->fixture" />
                             </span>
                         @endif
 
@@ -71,11 +67,7 @@
                                         {{ $prediction->home_score }}–{{ $prediction->away_score }}
                                     </td>
                                     <td class="py-2 text-center">
-                                        @if ($prediction->points !== null)
-                                            <flux:badge size="sm" variant="{{ $prediction->points > 0 ? 'solid' : 'outline' }}">{{ $prediction->points }}</flux:badge>
-                                        @else
-                                            <span class="text-zinc-400">—</span>
-                                        @endif
+                                        <x-fixture.points-badge :points="$prediction->points" />
                                     </td>
                                 </tr>
                             @endforeach

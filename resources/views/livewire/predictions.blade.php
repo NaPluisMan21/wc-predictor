@@ -1,113 +1,135 @@
 <div class="flex min-h-full flex-col gap-8">
     <div class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-1">
-        @foreach ($this->stages as $stage)
+        <nav class="flex gap-1 border-b border-zinc-700">
+            @foreach (['predict' => __('Predict'), 'results' => __('Results')] as $key => $label)
+                <button
+                    type="button"
+                    wire:click="$set('tab', '{{ $key }}')"
+                    @class([
+                        '-mb-px cursor-pointer border-b-2 px-4 py-2 text-sm font-medium transition',
+                        'border-white text-white' => $tab === $key,
+                        'border-transparent text-zinc-400 hover:text-zinc-200' => $tab !== $key,
+                    ])
+                >
+                    {{ $label }}
+                </button>
+            @endforeach
+        </nav>
+
+        @php $editable = $tab === 'predict'; @endphp
+
+        @forelse ($this->visibleStages as $stage)
             <section>
                 <flux:heading size="xl" class="mb-4">{{ $stage->code->label() }}</flux:heading>
 
-                <div class="overflow-x-auto rounded-lg border border-zinc-700">
-                    <table class="w-full text-sm">
-                        <thead>
-                            <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
-                                <th class="px-4 py-3">Kickoff (CEST)</th>
-                                @if ($stage->code->isGroupStage())
-                                    <th class="px-4 py-3">Group</th>
-                                @endif
-                                <th class="px-4 py-3 text-right">Home</th>
-                                <th class="px-4 py-3 text-center">Prediction</th>
-                                <th class="px-4 py-3">Away</th>
-                                <th class="px-4 py-3 text-center">Result</th>
-                                <th class="px-4 py-3 text-center">Pts</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-zinc-800">
-                            @foreach ($stage->fixtures as $fixture)
-                                @php $locked = $fixture->kickoff_at <= now(); @endphp
-                                <tr class="bg-zinc-800/50">
-                                    <td class="whitespace-nowrap px-4 py-3 text-zinc-400">
-                                        {{ $fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
-                                    </td>
+                @if ($editable)
+                    {{-- Predict: editable, no result/points yet --}}
+                    <div class="hidden md:block overflow-x-auto rounded-lg border border-zinc-700">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
+                                    <th class="px-4 py-3">Kickoff (CEST)</th>
                                     @if ($stage->code->isGroupStage())
-                                        <td class="px-4 py-3">
-                                            <flux:badge size="sm" variant="outline">{{ $fixture->homeTeam?->group->value }}</flux:badge>
-                                        </td>
+                                        <th class="px-4 py-3">Group</th>
                                     @endif
-                                    <td class="px-4 py-3 text-right font-medium">
-                                        <div class="flex items-center justify-end gap-2">
-                                            {{ $fixture->homeTeam?->name ?? 'TBD' }}
-                                            @if ($fixture->homeTeam)
-                                                <span class="fi fi-{{ $fixture->homeTeam->iso_code }} overflow-hidden rounded-sm text-xl"></span>
-                                            @endif
-                                        </div>
-                                    </td>
+                                    <th class="px-4 py-3 text-right">Home</th>
+                                    <th class="px-4 py-3 text-center">Prediction</th>
+                                    <th class="px-4 py-3">Away</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800">
+                                @foreach ($stage->fixtures as $fixture)
+                                    <x-predictions.edit-row :fixture="$fixture" :show-group="$stage->code->isGroupStage()" />
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex flex-col gap-3 md:hidden">
+                        @foreach ($stage->fixtures as $fixture)
+                            <x-predictions.edit-card :fixture="$fixture" :show-group="$stage->code->isGroupStage()" />
+                        @endforeach
+                    </div>
+                @else
+                    {{-- Results: read-only, click a row to see everyone's predictions --}}
+                    <div class="hidden md:block overflow-x-auto rounded-lg border border-zinc-700">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
+                                    @if ($stage->code->isGroupStage())
+                                        <th class="px-4 py-3">Group</th>
+                                    @endif
+                                    <th class="px-4 py-3 text-right">Home</th>
+                                    <th class="px-4 py-3 text-center">Result</th>
+                                    <th class="px-4 py-3">Away</th>
+                                    <th class="px-4 py-3 text-center">Prediction</th>
+                                    <th class="px-4 py-3 text-center">Pts</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-800">
+                                @foreach ($stage->fixtures as $fixture)
                                     @php
-                                        $predHome = $predictions[$fixture->id]['home_score'] ?? null;
-                                        $predAway = $predictions[$fixture->id]['away_score'] ?? null;
-                                        $isPerfect = $fixture->isPerfectScore($predHome, $predAway);
+                                        $pred = $predictions[$fixture->id] ?? [];
+                                        $predHome = $pred['home_score'] ?? null;
+                                        $predAway = $pred['away_score'] ?? null;
                                     @endphp
-                                    <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300" @style(['color: var(--color-perfect)' => $isPerfect])>
-                                        @if ($locked)
+                                    <x-fixture.row :fixture="$fixture" :show-group="$stage->code->isGroupStage()" :show-kickoff="false">
+                                        <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300" @style(['color: var(--color-perfect)' => $fixture->isPerfectScore($predHome, $predAway)])>
                                             @if ($predHome !== null && $predAway !== null)
                                                 {{ $predHome }}–{{ $predAway }}
                                             @else
                                                 —
                                             @endif
-                                        @else
-                                            <div class="flex items-center justify-center gap-1">
-                                                <input
-                                                    type="number"
-                                                    min="0"
-                                                    max="99"
-                                                    wire:model="predictions.{{ $fixture->id }}.home_score"
-                                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                                />
-                                                <span class="text-zinc-400">–</span>
-                                                <input
-                                                    type="number"
-                                                    min="0"
-                                                    max="99"
-                                                    wire:model="predictions.{{ $fixture->id }}.away_score"
-                                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                                />
-                                            </div>
-                                        @endif
-                                    </td>
-                                    <td class="px-4 py-3 font-medium">
-                                        <div class="flex items-center gap-2">
-                                            @if ($fixture->awayTeam)
-                                                <span class="fi fi-{{ $fixture->awayTeam->iso_code }} overflow-hidden rounded-sm text-xl"></span>
+                                        </td>
+                                        <td class="px-4 py-3 text-center">
+                                            <x-fixture.points-badge :points="$pred['points'] ?? null" />
+                                        </td>
+                                    </x-fixture.row>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex flex-col gap-3 md:hidden">
+                        @foreach ($stage->fixtures as $fixture)
+                            @php
+                                $pred = $predictions[$fixture->id] ?? [];
+                                $predHome = $pred['home_score'] ?? null;
+                                $predAway = $pred['away_score'] ?? null;
+                            @endphp
+                            <x-fixture.card :fixture="$fixture" :show-group="$stage->code->isGroupStage()" :show-kickoff="false">
+                                <div class="mt-3 flex items-center justify-between border-t border-zinc-700 pt-3 text-sm text-zinc-400">
+                                    <span>
+                                        Prediction
+                                        <span class="font-mono font-semibold text-zinc-300" @style(['color: var(--color-perfect)' => $fixture->isPerfectScore($predHome, $predAway)])>
+                                            @if ($predHome !== null && $predAway !== null)
+                                                {{ $predHome }}–{{ $predAway }}
+                                            @else
+                                                —
                                             @endif
-                                            {{ $fixture->awayTeam?->name ?? 'TBD' }}
-                                        </div>
-                                    </td>
-                                    <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300">
-                                        @if ($fixture->home_score !== null && $fixture->away_score !== null)
-                                            {{ $fixture->home_score }}–{{ $fixture->away_score }}
-                                        @else
-                                            —
-                                        @endif
-                                    </td>
-                                    <td class="px-4 py-3 text-center">
-                                        @php $pts = $predictions[$fixture->id]['points'] ?? null; @endphp
-                                        @if ($pts !== null)
-                                            <flux:badge size="sm" variant="{{ $pts > 0 ? 'solid' : 'outline' }}">
-                                                {{ $pts }}
-                                            </flux:badge>
-                                        @else
-                                            <span class="text-zinc-400">—</span>
-                                        @endif
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+                                        </span>
+                                    </span>
+                                    <x-fixture.points-badge :points="$pred['points'] ?? null" suffix=" pts" />
+                                </div>
+                            </x-fixture.card>
+                        @endforeach
+                    </div>
+                @endif
             </section>
-        @endforeach
+        @empty
+            <flux:text class="py-12 text-center text-zinc-400">
+                {{ $editable ? __('No matches are open for predictions right now.') : __('No matches have kicked off yet.') }}
+            </flux:text>
+        @endforelse
     </div>
 
-    <div class="sticky bottom-0 mt-auto -mx-6 -mb-6 border-t border-zinc-700 bg-zinc-900/90 px-6 py-3 backdrop-blur lg:-mx-8 lg:-mb-8 lg:px-8">
-        <div class="mx-auto flex max-w-4xl justify-end px-1">
-            <flux:button variant="primary" wire:click="save" class="cursor-pointer">{{ __('Save predictions') }}</flux:button>
+    @if ($editable)
+        <div class="sticky bottom-0 mt-auto -mx-6 -mb-6 border-t border-zinc-700 bg-zinc-900/90 px-6 py-3 backdrop-blur lg:-mx-8 lg:-mb-8 lg:px-8">
+            <div class="mx-auto flex max-w-4xl justify-end px-1">
+                <flux:button variant="primary" wire:click="save" class="cursor-pointer">{{ __('Save predictions') }}</flux:button>
+            </div>
         </div>
-    </div>
+    @endif
+
+    @livewire('fixture-predictions-modal')
 </div>

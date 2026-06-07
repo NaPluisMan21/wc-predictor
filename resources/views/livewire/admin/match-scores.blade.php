@@ -14,43 +14,19 @@
             <tbody class="divide-y divide-zinc-800">
                 @forelse ($this->fixtures as $fixture)
                     <tr wire:key="{{ $fixture->id }}" class="bg-zinc-800/50">
-                        <td class="whitespace-nowrap px-4 py-3 text-zinc-400">
-                            {{ $fixture->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
-                        </td>
-                        <td class="px-4 py-3 text-right font-medium">
-                            <div class="flex items-center justify-end gap-2">
-                                {{ $fixture->homeTeam?->name ?? 'TBD' }}
-                                @if ($fixture->homeTeam)
-                                    <span class="fi fi-{{ $fixture->homeTeam->iso_code }} overflow-hidden rounded-sm text-xl"></span>
-                                @endif
-                            </div>
+                        <td class="whitespace-nowrap px-4 py-3 text-zinc-400">{{ $fixture->kickoff_label }}</td>
+                        <td class="px-4 py-3 text-right">
+                            <x-fixture.team :team="$fixture->homeTeam" :flag-first="false" class="justify-end" />
                         </td>
                         <td class="px-4 py-3 text-center font-mono font-semibold text-zinc-300">
                             <div class="flex items-center justify-center gap-1">
-                                <input
-                                    type="number"
-                                    min="0"
-                                    max="99"
-                                    wire:model="scores.{{ $fixture->id }}.home_score"
-                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                />
+                                <x-fixture.score-input wire:model="scores.{{ $fixture->id }}.home_score" />
                                 <span class="text-zinc-400">–</span>
-                                <input
-                                    type="number"
-                                    min="0"
-                                    max="99"
-                                    wire:model="scores.{{ $fixture->id }}.away_score"
-                                    class="w-12 rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-center text-sm font-mono [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                />
+                                <x-fixture.score-input wire:model="scores.{{ $fixture->id }}.away_score" />
                             </div>
                         </td>
-                        <td class="px-4 py-3 font-medium">
-                            <div class="flex items-center gap-2">
-                                @if ($fixture->awayTeam)
-                                    <span class="fi fi-{{ $fixture->awayTeam->iso_code }} overflow-hidden rounded-sm text-xl"></span>
-                                @endif
-                                {{ $fixture->awayTeam?->name ?? 'TBD' }}
-                            </div>
+                        <td class="px-4 py-3">
+                            <x-fixture.team :team="$fixture->awayTeam" />
                         </td>
                     </tr>
                 @empty
