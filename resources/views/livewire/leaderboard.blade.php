@@ -14,7 +14,7 @@
                     <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                         <th class="w-12 px-4 py-3">#</th>
                         <th class="px-4 py-3">Player</th>
-                        <th class="px-4 py-3">Champion</th>
+                        <th class="hidden px-4 py-3 sm:table-cell">Champion</th>
                         <th class="px-4 py-3 text-right">Points</th>
                     </tr>
                 </thead>
@@ -34,7 +34,7 @@
                             <td class="px-4 py-3">
                                 <x-user-label :user="$user" />
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="hidden px-4 py-3 sm:table-cell">
                                 @if ($champion)
                                     <div class="flex items-center gap-2">
                                         <span class="fi fi-{{ $champion->iso_code }} overflow-hidden rounded-sm text-base"></span>
@@ -60,7 +60,7 @@
                 <thead>
                     <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                         <th class="px-4 py-3">Player</th>
-                        <th class="px-4 py-3">Champion</th>
+                        <th class="hidden px-4 py-3 sm:table-cell">Champion</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-800">
@@ -70,7 +70,7 @@
                             <td class="px-4 py-3">
                                 <x-user-label :user="$user" />
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="hidden px-4 py-3 sm:table-cell">
                                 @if ($champion)
                                     <div class="flex items-center gap-2">
                                         <span class="fi fi-{{ $champion->iso_code }} overflow-hidden rounded-sm text-base"></span>
