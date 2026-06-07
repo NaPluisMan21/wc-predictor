@@ -11,7 +11,7 @@ class QuestionSeeder extends Seeder
 {
     public function run(): void
     {
-        $tournamentStart = Fixture::orderBy('kickoff_at')->value('kickoff_at');
+        $tournamentStart = Fixture::groupStageStartTime();
 
         $questions = [
             // Team

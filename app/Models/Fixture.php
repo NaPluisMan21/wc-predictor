@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Enums\StageCode;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -25,6 +27,23 @@ class Fixture extends Model
         return Attribute::make(
             get: fn () => $this->kickoff_at->timezone('Europe/Amsterdam')->format('D j M · H:i'),
         );
+    }
+
+    public static function groupStageStartTime(): ?CarbonInterface
+    {
+        return static::orderBy('kickoff_at', 'asc')->first()?->kickoff_at;
+    }
+
+    public static function knockoutStartTime(): ?CarbonInterface
+    {
+        $stages = collect(StageCode::cases())
+            ->filter(fn ($stage) => ! $stage->isGroupStage())
+            ->map->value
+            ->all();
+
+        return static::whereHas('stage', fn ($q) => $q->whereIn('code', $stages))
+            ->orderBy('kickoff_at')
+            ->first()?->kickoff_at;
     }
 
     public function isPerfectScore(int|string|null $homeScore, int|string|null $awayScore): bool

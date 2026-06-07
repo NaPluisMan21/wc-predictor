@@ -9,9 +9,7 @@ use App\Models\Fixture;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $kickoff = Fixture::orderBy('kickoff_at')->first()?->kickoff_at;
-
-    return view('countdown', ['kickoff' => $kickoff]);
+    return view('countdown', ['kickoff' => Fixture::groupStageStartTime()]);
 })->name('countdown');
 
 Route::middleware(['auth'])->group(function () {
