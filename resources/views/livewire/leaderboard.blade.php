@@ -31,7 +31,7 @@
                             <td class="px-4 py-3 tabular-nums text-zinc-500">
                                 {{ $isTied ? '—' : $rank + 1 }}
                             </td>
-                            <td class="px-4 py-3">
+                            <td class="max-w-[8rem] px-4 py-3 sm:max-w-none">
                                 <x-user-label :user="$user" />
                             </td>
                             <td class="hidden px-4 py-3 sm:table-cell">
@@ -67,7 +67,7 @@
                     @foreach ($this->players as $user)
                         @php $champion = $user->champion; @endphp
                         <tr class="bg-zinc-800/50">
-                            <td class="px-4 py-3">
+                            <td class="max-w-[8rem] px-4 py-3 sm:max-w-none">
                                 <x-user-label :user="$user" />
                             </td>
                             <td class="hidden px-4 py-3 sm:table-cell">

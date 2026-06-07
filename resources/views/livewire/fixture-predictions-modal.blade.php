@@ -62,7 +62,7 @@
                                     $isPerfect = $this->fixture->isPerfectScore($prediction->home_score, $prediction->away_score);
                                 @endphp
                                 <tr>
-                                    <td class="py-2"><x-user-label :user="$prediction->user" /></td>
+                                    <td class="max-w-[8rem] py-2"><x-user-label :user="$prediction->user" /></td>
                                     <td class="py-2 text-center font-mono font-semibold" @style(['color: var(--color-perfect)' => $isPerfect])>
                                         {{ $prediction->home_score }}–{{ $prediction->away_score }}
                                     </td>
