@@ -19,11 +19,17 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-800">
+                    @php $prevScore = null; @endphp
                     @foreach ($this->entries as $rank => $user)
-                        @php $champion = $user->champion; @endphp
+                        @php
+                            $champion = $user->champion;
+                            $score = $user->predictions_sum_points ?? 0;
+                            $isTied = $score === $prevScore;
+                            $prevScore = $score;
+                        @endphp
                         <tr class="bg-zinc-800/50">
                             <td class="px-4 py-3 tabular-nums text-zinc-500">
-                                {{ $rank + 1 }}
+                                {{ $isTied ? '—' : $rank + 1 }}
                             </td>
                             <td class="px-4 py-3">
                                 <x-user-label :user="$user" />
