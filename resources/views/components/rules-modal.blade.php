@@ -27,11 +27,11 @@
 
             <div class="space-y-2">
                 <flux:heading size="sm">Match Predictions</flux:heading>
-                <flux:text class="text-xs">Points are doubled for all knockout stage matches.</flux:text>
+                <flux:text class="text-sm">Predict the score for every match.<br>Scores count the result after extra time (120 minutes), but not penalty shootouts.</flux:text>
                 <flux:table>
                     <flux:table.columns>
                         <flux:table.column>Result</flux:table.column>
-                        <flux:table.column align="end">Points</flux:table.column>
+                        <flux:table.column align="end">Points*</flux:table.column>
                     </flux:table.columns>
                     <flux:table.rows>
                         <flux:table.row>
@@ -78,6 +78,7 @@
                         </flux:table.row>
                     </flux:table.rows>
                 </flux:table>
+                <flux:text class="text-xs italic">* Points are doubled for all knockout stage matches</flux:text>
             </div>
         </div>
 
