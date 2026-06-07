@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'question_id', 'team_id', 'player_id', 'numeric_answer', 'points'])]
+#[Fillable(['user_id', 'question_id', 'team_id', 'player_id', 'stage_id', 'numeric_answer', 'points'])]
 class Answer extends Model
 {
     protected function casts(): array
@@ -35,5 +35,10 @@ class Answer extends Model
     public function player(): BelongsTo
     {
         return $this->belongsTo(Player::class);
+    }
+
+    public function stage(): BelongsTo
+    {
+        return $this->belongsTo(Stage::class);
     }
 }

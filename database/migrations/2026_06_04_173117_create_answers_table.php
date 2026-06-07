@@ -17,10 +17,11 @@ return new class extends Migration
             $table->foreignId('question_id')->constrained()->cascadeOnDelete();
             $table->foreignId('team_id')->nullable()->constrained()->cascadeOnDelete();
             $table->foreignId('player_id')->nullable()->constrained()->cascadeOnDelete();
+            $table->foreignId('stage_id')->nullable()->constrained()->cascadeOnDelete();
             $table->unsignedSmallInteger('numeric_answer')->nullable();
             $table->unsignedTinyInteger('points')->nullable();
             $table->timestamps();
-            $table->unique(['user_id', 'question_id']);
+            $table->unique(['user_id', 'question_id', 'team_id']);
         });
     }
 

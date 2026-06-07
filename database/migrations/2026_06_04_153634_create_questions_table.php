@@ -19,6 +19,8 @@ return new class extends Migration
             $table->enum('type', QuestionType::cases());
             $table->string('question');
             $table->unsignedTinyInteger('points');
+            $table->boolean('is_netherlands_only')->default(false);
+            $table->unsignedTinyInteger('max_selections')->default(1);
             $table->timestamp('lock_at');
             $table->date('points_awarded_at')->nullable();
             $table->timestamps();
