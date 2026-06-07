@@ -14,7 +14,7 @@ Route::get('/', function () {
     return view('countdown', ['kickoff' => $kickoff]);
 })->name('countdown');
 
-Route::middleware(['auth', 'verified'])->group(function () {
+Route::middleware(['auth'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
     Route::get('fixtures', FixturesController::class)->name('fixtures');
@@ -26,7 +26,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('questions', Questions::class)->name('questions');
 });
 
-Route::middleware(['auth', 'verified', 'admin'])->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {
     Route::livewire('admin', Admin\Dashboard::class)->name('dashboard');
 });
 

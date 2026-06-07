@@ -9,9 +9,7 @@ Route::middleware(['auth'])->group(function () {
     Route::redirect('settings', 'settings/profile');
 
     Route::livewire('settings/profile', Profile::class)->name('profile.edit');
-});
 
-Route::middleware(['auth', 'verified'])->group(function () {
     Route::livewire('settings/preferences', Preferences::class)->name('preferences.edit');
 
     Route::livewire('settings/security', Security::class)
