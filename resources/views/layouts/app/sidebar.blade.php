@@ -23,7 +23,7 @@
 
                 <flux:modal.trigger name="rules-scoring">
                     <flux:sidebar.item icon="book-open-text">
-                        {{ __('Rules & Scoring') }}
+                        {{ __('Rules & Prizes') }}
                     </flux:sidebar.item>
                 </flux:modal.trigger>
             </flux:sidebar.nav>

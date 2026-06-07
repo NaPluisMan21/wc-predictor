@@ -12,26 +12,51 @@ class ScoreMatch
             return;
         }
 
+        $fixture->loadMissing('stage');
+
         $actualOutcome = $this->outcome($fixture->home_score, $fixture->away_score);
+        $isGroupStage = $fixture->stage->code->isGroupStage();
 
         foreach ($fixture->predictions as $prediction) {
             if ($prediction->home_score === null || $prediction->away_score === null) {
                 continue;
             }
 
-            if (
-                $prediction->home_score === $fixture->home_score &&
-                $prediction->away_score === $fixture->away_score
-            ) {
-                $points = 3;
-            } elseif ($this->outcome($prediction->home_score, $prediction->away_score) === $actualOutcome) {
-                $points = 1;
-            } else {
-                $points = 0;
-            }
+            $points = $this->calculate(
+                $prediction->home_score,
+                $prediction->away_score,
+                $fixture->home_score,
+                $fixture->away_score,
+                $actualOutcome,
+                $isGroupStage,
+            );
 
             $prediction->update(['points' => $points]);
         }
+    }
+
+    private function calculate(
+        int $predictedHome,
+        int $predictedAway,
+        int $actualHome,
+        int $actualAway,
+        string $actualOutcome,
+        bool $isGroupStage,
+    ): int {
+        $perfect = $predictedHome === $actualHome && $predictedAway === $actualAway;
+        $outcomeCorrect = $this->outcome($predictedHome, $predictedAway) === $actualOutcome;
+        $oneScoreMatches = $predictedHome === $actualHome || $predictedAway === $actualAway;
+
+        $points = match (true) {
+            $perfect => 10,
+            $outcomeCorrect && $actualOutcome === 'draw' => 7,
+            $outcomeCorrect && $oneScoreMatches => 7,
+            $outcomeCorrect => 5,
+            $oneScoreMatches => 2,
+            default => 0,
+        };
+
+        return $isGroupStage ? $points : $points * 2;
     }
 
     /** @return 'home'|'draw'|'away' */
