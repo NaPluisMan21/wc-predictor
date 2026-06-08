@@ -8,6 +8,7 @@
 ])
 
 <div
+    wire:ignore
     x-data="{
         search: '',
         open: false,
