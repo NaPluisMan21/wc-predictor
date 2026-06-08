@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\TeamGroup;
 use App\Enums\StageCode;
+use App\Enums\TeamGroup;
 use App\Models\Fixture;
 use App\Models\Stage;
 use App\Models\Team;
@@ -18,7 +18,7 @@ class GroupsController extends Controller
 
         $fixtures = Fixture::whereIn('stage_id', $groupStageIds)
             ->with(['homeTeam', 'awayTeam'])
-            ->orderBy('kickoff_at')
+            ->orderBy('kickoff_at', 'asc')
             ->get();
 
         $teamsByGroup = Team::all()->groupBy(fn ($t) => $t->group->value);

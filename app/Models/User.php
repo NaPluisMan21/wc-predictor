@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\QuestionSection;
 use App\Enums\UserStatus;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -86,7 +87,16 @@ class User extends Authenticatable
 
     public function unansweredQuestionsCount(): int
     {
-        return Question::where('lock_at', '>', now())
+        $openSections = collect(QuestionSection::cases())
+            ->filter(fn (QuestionSection $section) => $section->lockAt()?->isFuture() ?? true)
+            ->map(fn (QuestionSection $section) => $section->value)
+            ->all();
+
+        if (empty($openSections)) {
+            return 0;
+        }
+
+        return Question::whereIn('section', $openSections)
             ->whereDoesntHave('answers', fn ($q) => $q->where('user_id', $this->id))
             ->count();
     }

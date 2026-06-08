@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\QuestionSection;
 use App\Enums\QuestionType;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -19,9 +20,8 @@ return new class extends Migration
             $table->enum('type', QuestionType::cases());
             $table->string('question');
             $table->unsignedTinyInteger('points');
-            $table->boolean('is_netherlands_only')->default(false);
+            $table->enum('section', QuestionSection::cases())->default(QuestionSection::Tournament->value);
             $table->unsignedTinyInteger('max_selections')->default(1);
-            $table->timestamp('lock_at');
             $table->date('points_awarded_at')->nullable();
             $table->timestamps();
         });

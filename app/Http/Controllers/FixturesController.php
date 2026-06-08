@@ -9,8 +9,8 @@ class FixturesController extends Controller
 {
     public function __invoke(): View
     {
-        $stages = Stage::orderBy('sort_order')
-            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at')])
+        $stages = Stage::orderBy('sort_order', 'asc')
+            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at', 'asc')])
             ->get();
 
         return view('fixtures', compact('stages'));

@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\QuestionSection;
 use App\Enums\QuestionType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['key', 'name', 'type', 'question', 'points', 'is_netherlands_only', 'max_selections', 'lock_at', 'points_awarded_at'])]
+#[Fillable(['key', 'name', 'type', 'question', 'points', 'section', 'max_selections', 'points_awarded_at'])]
 class Question extends Model
 {
     public static function champion(): ?static
@@ -20,14 +22,18 @@ class Question extends Model
         return $this->hasMany(Answer::class);
     }
 
+    protected function lockAt(): Attribute
+    {
+        return Attribute::make(get: fn () => $this->section->lockAt());
+    }
+
     protected function casts(): array
     {
         return [
             'type' => QuestionType::class,
             'points' => 'integer',
-            'is_netherlands_only' => 'boolean',
+            'section' => QuestionSection::class,
             'max_selections' => 'integer',
-            'lock_at' => 'datetime',
             'points_awarded_at' => 'date',
         ];
     }

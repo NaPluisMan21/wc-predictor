@@ -42,7 +42,16 @@ class Fixture extends Model
             ->all();
 
         return static::whereHas('stage', fn ($q) => $q->whereIn('code', $stages))
-            ->orderBy('kickoff_at')
+            ->orderBy('kickoff_at', 'asc')
+            ->first()?->kickoff_at;
+    }
+
+    public static function netherlandsStartTime(): ?CarbonInterface
+    {
+        $netherlandsId = Team::where('code', 'NED')->value('id');
+
+        return static::where(fn ($q) => $q->where('home_team_id', $netherlandsId)->orWhere('away_team_id', $netherlandsId))
+            ->orderBy('kickoff_at', 'asc')
             ->first()?->kickoff_at;
     }
 

@@ -17,7 +17,7 @@ class Leaderboard extends Component
             ->with('champion')
             ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
             ->orderByDesc('predictions_sum_points')
-            ->orderBy('username')
+            ->orderBy('username', 'asc')
             ->get();
     }
 

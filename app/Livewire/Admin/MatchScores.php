@@ -28,7 +28,7 @@ class MatchScores extends Component
                 $q->whereNull('home_score')->orWhereNull('away_score');
             })
             ->with(['homeTeam', 'awayTeam'])
-            ->orderBy('kickoff_at')
+            ->orderBy('kickoff_at', 'asc')
             ->get();
     }
 

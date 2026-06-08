@@ -38,8 +38,8 @@ class Predictions extends Component
     #[Computed]
     public function stages()
     {
-        return Stage::orderBy('sort_order')
-            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at')])
+        return Stage::orderBy('sort_order', 'asc')
+            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at', 'asc')])
             ->get();
     }
 
