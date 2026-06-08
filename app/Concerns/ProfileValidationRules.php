@@ -30,7 +30,7 @@ trait ProfileValidationRules
         return [
             'required',
             'string',
-            'regex:/^[a-zA-Z0-9_\-.]+$/',
+            'regex:/^[a-zA-Z0-9_\-.™]+$/u',
             'min:3',
             'max:30',
             $userId === null
