@@ -44,33 +44,45 @@
 
                         @if ($editable)
                             @if ($question->type === \App\Enums\QuestionType::Team && $question->max_selections > 1)
+                                @php $teamOptions = $this->teams->map(fn ($t) => ['id' => $t->id, 'label' => $t->name])->values()->all(); @endphp
                                 <div class="grid gap-2 sm:grid-cols-2">
                                     @for ($i = 0; $i < $question->max_selections; $i++)
-                                        <flux:select wire:model="answers.{{ $question->id }}.team_ids.{{ $i }}" placeholder="{{ __('Team :n', ['n' => $i + 1]) }}">
-                                            @foreach ($this->teams as $team)
-                                                <flux:select.option value="{{ $team->id }}">{{ $team->name }}</flux:select.option>
-                                            @endforeach
-                                        </flux:select>
+                                        <x-searchable-select
+                                            :options="$teamOptions"
+                                            :selected-id="$answers[$question->id]['team_ids'][$i] ?? ''"
+                                            wire-model="answers.{{ $question->id }}.team_ids.{{ $i }}"
+                                            :placeholder="__('Team :n', ['n' => $i + 1])"
+                                        />
                                     @endfor
                                 </div>
                                 @error("answers.{$question->id}.team_ids")
                                     <flux:text class="mt-2 text-sm text-red-400">{{ $message }}</flux:text>
                                 @enderror
                             @elseif ($question->type === \App\Enums\QuestionType::Team)
-                                <flux:select wire:model="answers.{{ $question->id }}.team_id" placeholder="{{ __('Select a team…') }}">
-                                    @foreach ($this->teams as $team)
-                                        <flux:select.option value="{{ $team->id }}">{{ $team->name }}</flux:select.option>
-                                    @endforeach
-                                </flux:select>
+                                @php $teamOptions = $this->teams->map(fn ($t) => ['id' => $t->id, 'label' => $t->name])->values()->all(); @endphp
+                                <x-searchable-select
+                                    :options="$teamOptions"
+                                    :selected-id="$answers[$question->id]['team_id'] ?? ''"
+                                    wire-model="answers.{{ $question->id }}.team_id"
+                                    :placeholder="__('Select a team…')"
+                                />
                             @elseif ($question->type === \App\Enums\QuestionType::Player)
-                                @php $players = $question->section === \App\Enums\QuestionSection::Netherlands ? $this->dutchPlayers : $this->players; @endphp
-                                <flux:select wire:model="answers.{{ $question->id }}.player_id" placeholder="{{ __('Select a player…') }}">
-                                    @foreach ($players as $player)
-                                        <flux:select.option value="{{ $player->id }}">
-                                            {{ $question->section === \App\Enums\QuestionSection::Netherlands ? $player->name : $player->name.' ('.$player->team->code.')' }}
-                                        </flux:select.option>
-                                    @endforeach
-                                </flux:select>
+                                @php
+                                    $playerList = $question->section === \App\Enums\QuestionSection::Netherlands ? $this->dutchPlayers : $this->players;
+                                    $playerOptions = $playerList->map(fn ($p) => [
+                                        'id' => $p->id,
+                                        'label' => $question->section === \App\Enums\QuestionSection::Netherlands
+                                            ? $p->name
+                                            : $p->name.' ('.$p->team->code.')',
+                                    ])->values()->all();
+                                @endphp
+                                <x-searchable-select
+                                    :options="$playerOptions"
+                                    :selected-id="$answers[$question->id]['player_id'] ?? ''"
+                                    wire-model="answers.{{ $question->id }}.player_id"
+                                    :placeholder="__('Select a player…')"
+                                    :min-chars="$question->section === \App\Enums\QuestionSection::Netherlands ? 0 : 2"
+                                />
                             @elseif ($question->type === \App\Enums\QuestionType::Numeric)
                                 <flux:input type="number" min="0" wire:model="answers.{{ $question->id }}.numeric_answer" placeholder="0" class="w-32" />
                             @elseif ($question->type === \App\Enums\QuestionType::Stage)
