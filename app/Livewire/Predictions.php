@@ -7,6 +7,7 @@ use App\Models\Prediction;
 use App\Models\Stage;
 use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
@@ -63,10 +64,16 @@ class Predictions extends Component
 
     public function save(): void
     {
-        $this->validate([
-            'predictions.*.home_score' => ['nullable', 'integer', 'min:0', 'max:99'],
-            'predictions.*.away_score' => ['nullable', 'integer', 'min:0', 'max:99'],
-        ]);
+        try {
+            $this->validate([
+                'predictions.*.home_score' => ['nullable', 'integer', 'min:0', 'max:99'],
+                'predictions.*.away_score' => ['nullable', 'integer', 'min:0', 'max:99'],
+            ]);
+        } catch (ValidationException) {
+            Flux::toast(variant: 'danger', text: __('Scores must be between 0 and 99.'));
+
+            return;
+        }
 
         $openFixtureIds = Fixture::where('kickoff_at', '>', now())->pluck('id')->all();
 
