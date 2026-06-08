@@ -1,6 +1,6 @@
 <x-layouts::auth :title="__('Login')">
     <div class="flex flex-col gap-6">
-        <x-auth-header :title="__('Login to your account')" :description="__('Enter your email and password below to login')" />
+        <x-auth-header :title="__('Login to your account')" :description="__('Enter your username and password below to login')" />
 
         <!-- Session Status -->
         <x-auth-session-status class="text-center" :status="session('status')" />
@@ -9,16 +9,15 @@
         <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-6">
             @csrf
 
-            <!-- Email Address -->
             <flux:input
-                name="email"
-                :label="__('Email address')"
-                :value="old('email')"
-                type="email"
+                name="username"
+                :label="__('Username')"
+                :value="old('username')"
+                type="text"
                 required
                 autofocus
-                autocomplete="email"
-                placeholder="email@example.com"
+                autocomplete="username"
+                :placeholder="__('Username')"
             />
 
             <!-- Password -->

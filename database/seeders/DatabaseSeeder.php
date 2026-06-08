@@ -18,12 +18,11 @@ class DatabaseSeeder extends Seeder
 
         User::factory()->admin()->create([
             'username' => 'admin',
-            'email' => 'admin@example.com',
         ]);
 
         $aiUsers = collect([
-            ['username' => 'ChatGPT', 'email' => 'chatgpt@ai.local'],
-            ['username' => 'Claude', 'email' => 'claude@ai.local'],
+            ['username' => 'ChatGPT'],
+            ['username' => 'Claude'],
         ])->map(fn (array $attributes) => User::factory()->ai()->create($attributes));
 
         $fixtureIds = Fixture::pluck('id');

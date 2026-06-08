@@ -16,7 +16,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-#[Fillable(['username', 'email', 'password', 'is_ai', 'status', 'show_ai_predictions', 'champion_id'])]
+#[Fillable(['username', 'password', 'is_ai', 'status', 'show_ai_predictions', 'champion_id'])]
 #[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]
 class User extends Authenticatable
 {

@@ -17,7 +17,6 @@ test('profile information can be updated', function () {
 
     $response = Livewire::test(Profile::class)
         ->set('username', 'testuser')
-        ->set('email', 'test@example.com')
         ->call('updateProfileInformation');
 
     $response->assertHasNoErrors();
@@ -25,5 +24,4 @@ test('profile information can be updated', function () {
     $user->refresh();
 
     expect($user->username)->toEqual('testuser');
-    expect($user->email)->toEqual('test@example.com');
 });

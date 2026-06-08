@@ -17,7 +17,6 @@ trait ProfileValidationRules
     {
         return [
             'username' => $this->usernameRules($userId),
-            'email' => $this->emailRules($userId),
         ];
     }
 
@@ -31,30 +30,12 @@ trait ProfileValidationRules
         return [
             'required',
             'string',
-            'alpha_dash',
+            'regex:/^[a-zA-Z0-9_\-.]+$/',
             'min:3',
             'max:30',
             $userId === null
                 ? Rule::unique(User::class, 'username')
                 : Rule::unique(User::class, 'username')->ignore($userId),
-        ];
-    }
-
-    /**
-     * Get the validation rules used to validate user emails.
-     *
-     * @return array<int, ValidationRule|array<mixed>|string>
-     */
-    protected function emailRules(?int $userId = null): array
-    {
-        return [
-            'required',
-            'string',
-            'email',
-            'max:255',
-            $userId === null
-                ? Rule::unique(User::class)
-                : Rule::unique(User::class)->ignore($userId),
         ];
     }
 }

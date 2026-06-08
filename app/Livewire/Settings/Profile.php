@@ -15,15 +15,12 @@ class Profile extends Component
 
     public string $username = '';
 
-    public string $email = '';
-
     /**
      * Mount the component.
      */
     public function mount(): void
     {
         $this->username = Auth::user()->username;
-        $this->email = Auth::user()->email;
     }
 
     /**

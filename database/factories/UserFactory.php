@@ -27,7 +27,6 @@ class UserFactory extends Factory
     {
         return [
             'username' => fake()->unique()->regexify('[a-z][a-z0-9_]{4,15}'),
-            'email' => fake()->unique()->safeEmail(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
             'is_admin' => false,

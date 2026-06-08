@@ -6,7 +6,6 @@
             <thead>
                 <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                     <th class="px-4 py-3">Username</th>
-                    <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Joined</th>
                     <th class="px-4 py-3"></th>
                 </tr>
@@ -15,7 +14,6 @@
                 @forelse ($this->pendingUsers as $user)
                     <tr wire:key="user-{{ $user->id }}" class="bg-zinc-800/50">
                         <td class="px-4 py-3"><x-user-label :user="$user" /></td>
-                        <td class="px-4 py-3 text-zinc-400">{{ $user->email }}</td>
                         <td class="px-4 py-3 text-zinc-400">{{ $user->created_at->format('j M Y') }}</td>
                         <td class="px-4 py-3">
                             <div class="flex justify-end gap-2">
