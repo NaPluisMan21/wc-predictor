@@ -16,7 +16,7 @@
         @if (Route::has('login'))
             <nav class="top-nav">
                 @auth
-                    <a href="{{ route('dashboard') }}" class="btn">Dashboard</a>
+                    <a href="{{ route('dashboard') }}" class="btn">Leaderboard</a>
                 @else
                     <a href="{{ route('login') }}" class="btn">Login</a>
 

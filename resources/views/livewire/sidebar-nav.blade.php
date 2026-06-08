@@ -1,7 +1,7 @@
 <flux:sidebar.nav>
     <flux:sidebar.group>
         <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-            {{ __('Dashboard') }}
+            {{ __('Leaderboard') }}
         </flux:sidebar.item>
     </flux:sidebar.group>
 
