@@ -1,8 +1,22 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-4 px-1">
     @if (auth()->user()?->status === \App\Enums\UserStatus::Pending)
         <div class="rounded-lg border border-yellow-700/30 bg-yellow-900/10 px-4 py-3 text-sm text-yellow-400">
-            Your account is pending admin approval
+            Your account is pending approval — you can predict, but won't appear here until approved
         </div>
+    @else
+        @if ($this->unpredictedUpcomingCount > 0)
+            <div class="rounded-lg border border-yellow-700/30 bg-yellow-900/10 px-4 py-3 text-sm text-yellow-400">
+                You have upcoming matches without a prediction.
+                <a href="{{ route('predictions') }}" class="underline">Go to predictions</a>
+            </div>
+        @endif
+
+        @if ($this->unansweredQuestionsCount > 0)
+            <div class="rounded-lg border border-yellow-700/30 bg-yellow-900/10 px-4 py-3 text-sm text-yellow-400">
+                You have unanswered questions.
+                <a href="{{ route('questions') }}" class="underline">Go to questions</a>
+            </div>
+        @endif
     @endif
 
     @if ($this->entries->isNotEmpty())

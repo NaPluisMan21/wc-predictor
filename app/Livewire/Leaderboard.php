@@ -2,6 +2,9 @@
 
 namespace App\Livewire;
 
+use App\Enums\QuestionSection;
+use App\Models\Fixture;
+use App\Models\Question;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Attributes\Computed;
@@ -9,6 +12,46 @@ use Livewire\Component;
 
 class Leaderboard extends Component
 {
+    #[Computed]
+    public function unpredictedUpcomingCount(): int
+    {
+        $user = auth()->user();
+
+        if (! $user?->isApproved()) {
+            return 0;
+        }
+
+        return Fixture::where('kickoff_at', '>', now())
+            ->where('kickoff_at', '<=', now()->addDays(2))
+            ->whereNotNull('home_team_id')
+            ->whereNotNull('away_team_id')
+            ->whereDoesntHave('predictions', fn ($q) => $q->where('user_id', $user->id))
+            ->count();
+    }
+
+    #[Computed]
+    public function unansweredQuestionsCount(): int
+    {
+        $user = auth()->user();
+
+        if (! $user?->isApproved()) {
+            return 0;
+        }
+
+        $soonSections = collect(QuestionSection::cases())
+            ->filter(fn ($section) => $section->lockAt()?->isBetween(now(), now()->addDays(2)))
+            ->map->value
+            ->all();
+
+        if (empty($soonSections)) {
+            return 0;
+        }
+
+        return Question::whereIn('section', $soonSections)
+            ->whereDoesntHave('answers', fn ($q) => $q->where('user_id', $user->id))
+            ->count();
+    }
+
     #[Computed]
     public function entries(): Collection
     {
