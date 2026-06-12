@@ -1,0 +1,44 @@
+@props(['question', 'answer', 'teams', 'players', 'stageOptions'])
+
+<div class="flex items-center justify-between gap-4">
+    @if ($question->type === \App\Enums\QuestionType::Team && $question->max_selections > 1)
+        @php $selectedTeams = collect($answer['team_ids'] ?? [])->filter()->map(fn ($id) => $teams->find($id))->filter(); @endphp
+        @if ($selectedTeams->isNotEmpty())
+            <div class="flex flex-col gap-1">
+                @foreach ($selectedTeams as $team)
+                    <x-fixture.team :team="$team" :flagFirst="false" />
+                @endforeach
+            </div>
+        @else
+            <flux:text class="text-zinc-300">—</flux:text>
+        @endif
+    @elseif ($question->type === \App\Enums\QuestionType::Team)
+        @php $team = $teams->find($answer['team_id'] ?? null); @endphp
+        @if ($team)
+            <x-fixture.team :team="$team" :flagFirst="false" />
+        @else
+            <flux:text class="text-zinc-300">—</flux:text>
+        @endif
+    @elseif ($question->type === \App\Enums\QuestionType::Player)
+        @php $player = $players->find($answer['player_id'] ?? null); @endphp
+        @if ($player)
+            <div class="flex items-center gap-2 font-medium">
+                {{ $player->name }}
+                @if ($question->section !== \App\Enums\QuestionSection::Netherlands)
+                    <span class="fi fi-{{ $player->team->iso_code }} overflow-hidden rounded-sm text-xl"></span>
+                @endif
+            </div>
+        @else
+            <flux:text class="text-zinc-300">—</flux:text>
+        @endif
+    @else
+        <flux:text class="text-zinc-300">
+            @if ($question->type === \App\Enums\QuestionType::Numeric)
+                {{ $answer['numeric_answer'] ?? '—' }}
+            @elseif ($question->type === \App\Enums\QuestionType::Stage)
+                {{ $stageOptions->firstWhere('id', $answer['stage_id'] ?? null)['label'] ?? '—' }}
+            @endif
+        </flux:text>
+    @endif
+    <x-fixture.points-badge :points="$answer['points'] ?? null" suffix=" pts" />
+</div>

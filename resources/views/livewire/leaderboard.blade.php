@@ -28,7 +28,7 @@
                     <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                         <th class="w-12 px-4 py-3">#</th>
                         <th class="px-4 py-3">Player</th>
-                        <th class="hidden px-4 py-3 sm:table-cell">Champion</th>
+                        <th class="px-4 py-3"><span class="hidden sm:inline">Champion</span></th>
                         <th class="px-4 py-3 text-right">Points</th>
                     </tr>
                 </thead>
@@ -41,18 +41,22 @@
                             $isTied = $score === $prevScore;
                             $prevScore = $score;
                         @endphp
-                        <tr class="bg-zinc-800/50">
+                        <tr
+                            x-data
+                            @click="Livewire.navigate('{{ route('users.show', $user) }}')"
+                            class="cursor-pointer bg-zinc-800/50 transition hover:bg-zinc-700/50"
+                        >
                             <td class="px-4 py-3 tabular-nums text-zinc-500">
                                 {{ $isTied ? '—' : $rank + 1 }}
                             </td>
                             <td class="max-w-[8rem] px-4 py-3 sm:max-w-none">
                                 <x-user-label :user="$user" />
                             </td>
-                            <td class="hidden px-4 py-3 sm:table-cell">
+                            <td class="px-4 py-3">
                                 @if ($champion)
                                     <div class="flex items-center gap-2">
                                         <span class="fi fi-{{ $champion->iso_code }} overflow-hidden rounded-sm text-base"></span>
-                                        {{ $champion->name }}
+                                        <span class="hidden sm:inline">{{ $champion->name }}</span>
                                     </div>
                                 @else
                                     <span class="text-zinc-500">—</span>
@@ -74,21 +78,25 @@
                 <thead>
                     <tr class="border-b border-zinc-700 bg-zinc-900 text-left text-xs font-medium uppercase text-zinc-400">
                         <th class="px-4 py-3">Player</th>
-                        <th class="hidden px-4 py-3 sm:table-cell">Champion</th>
+                        <th class="px-4 py-3"><span class="hidden sm:inline">Champion</span></th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-zinc-800">
                     @foreach ($this->players as $user)
                         @php $champion = $user->champion; @endphp
-                        <tr class="bg-zinc-800/50">
+                        <tr
+                            x-data
+                            @click="Livewire.navigate('{{ route('users.show', $user) }}')"
+                            class="cursor-pointer bg-zinc-800/50 transition hover:bg-zinc-700/50"
+                        >
                             <td class="max-w-[8rem] px-4 py-3 sm:max-w-none">
                                 <x-user-label :user="$user" />
                             </td>
-                            <td class="hidden px-4 py-3 sm:table-cell">
+                            <td class="px-4 py-3">
                                 @if ($champion)
                                     <div class="flex items-center gap-2">
                                         <span class="fi fi-{{ $champion->iso_code }} overflow-hidden rounded-sm text-base"></span>
-                                        {{ $champion->name }}
+                                        <span class="hidden sm:inline">{{ $champion->name }}</span>
                                     </div>
                                 @else
                                     <span class="text-zinc-500">—</span>

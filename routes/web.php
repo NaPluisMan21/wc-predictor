@@ -5,6 +5,7 @@ use App\Http\Controllers\GroupsController;
 use App\Livewire\Admin;
 use App\Livewire\Predictions;
 use App\Livewire\Questions;
+use App\Livewire\UserProfile;
 use App\Models\Fixture;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,8 @@ Route::middleware(['auth'])->group(function () {
     Route::livewire('predictions', Predictions::class)->name('predictions');
 
     Route::livewire('questions', Questions::class)->name('questions');
+
+    Route::livewire('users/{user}', UserProfile::class)->name('users.show');
 });
 
 Route::middleware(['auth', 'admin'])->name('admin.')->group(function () {

@@ -2,14 +2,12 @@
 
 namespace App\Livewire;
 
+use App\Concerns\InteractsWithQuestionAnswers;
 use App\Enums\QuestionSection;
 use App\Enums\QuestionType;
-use App\Enums\StageCode;
 use App\Models\Answer;
 use App\Models\Player;
 use App\Models\Question;
-use App\Models\Stage;
-use App\Models\Team;
 use Flux\Flux;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -22,6 +20,8 @@ use Livewire\Component;
 #[Layout('layouts.app', ['title' => 'Questions'])]
 class Questions extends Component
 {
+    use InteractsWithQuestionAnswers;
+
     public array $answers = [];
 
     #[Url]
@@ -29,43 +29,7 @@ class Questions extends Component
 
     public function mount(): void
     {
-        foreach ($this->questions as $question) {
-            $this->answers[$question->id] = [
-                'team_id' => '',
-                'player_id' => '',
-                'numeric_answer' => null,
-                'stage_id' => '',
-                'team_ids' => array_fill(0, max($question->max_selections, 1), ''),
-                'points' => null,
-            ];
-        }
-
-        $grouped = Auth::user()->answers->groupBy('question_id');
-
-        foreach ($this->questions as $question) {
-            $rows = $grouped->get($question->id);
-
-            if (! $rows) {
-                continue;
-            }
-
-            if ($question->max_selections > 1) {
-                $teamIds = array_fill(0, $question->max_selections, '');
-                foreach (array_slice($rows->pluck('team_id')->filter()->values()->all(), 0, $question->max_selections) as $i => $id) {
-                    $teamIds[$i] = $id;
-                }
-                $this->answers[$question->id]['team_ids'] = $teamIds;
-                $gradedRows = $rows->whereNotNull('points');
-                $this->answers[$question->id]['points'] = $gradedRows->isNotEmpty() ? $gradedRows->sum('points') : null;
-            } else {
-                $row = $rows->first();
-                $this->answers[$question->id]['team_id'] = $row->team_id ?? '';
-                $this->answers[$question->id]['player_id'] = $row->player_id ?? '';
-                $this->answers[$question->id]['numeric_answer'] = $row->numeric_answer;
-                $this->answers[$question->id]['stage_id'] = $row->stage_id ?? '';
-                $this->answers[$question->id]['points'] = $row->points;
-            }
-        }
+        $this->answers = $this->buildAnswers(Auth::user(), $this->questions);
     }
 
     #[Computed]
@@ -75,39 +39,9 @@ class Questions extends Component
     }
 
     #[Computed]
-    public function teams(): Collection
-    {
-        return Team::orderBy('name', 'asc')->get();
-    }
-
-    #[Computed]
-    public function players(): Collection
-    {
-        return Player::with('team')->get()->sortBy(fn (Player $p) => $p->team->name.' '.$p->name)->values();
-    }
-
-    #[Computed]
     public function dutchPlayers(): Collection
     {
         return Player::whereHas('team', fn ($q) => $q->where('code', 'NED'))->orderBy('name', 'asc')->get();
-    }
-
-    #[Computed]
-    public function stageOptions(): Collection
-    {
-        $labels = [
-            StageCode::GroupR3->value => __('Group stage'),
-            StageCode::RoundOf32->value => StageCode::RoundOf32->label(),
-            StageCode::RoundOf16->value => StageCode::RoundOf16->label(),
-            StageCode::QuarterFinals->value => StageCode::QuarterFinals->label(),
-            StageCode::SemiFinals->value => StageCode::SemiFinals->label(),
-            StageCode::Final->value => StageCode::Final->label(),
-        ];
-
-        return Stage::whereIn('code', array_keys($labels))
-            ->orderBy('sort_order', 'asc')
-            ->get()
-            ->map(fn (Stage $stage) => ['id' => $stage->id, 'label' => $labels[$stage->code->value]]);
     }
 
     #[Computed]
