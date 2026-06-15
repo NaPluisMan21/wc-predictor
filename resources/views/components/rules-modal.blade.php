@@ -100,7 +100,7 @@
                                 </div>
                             </flux:table.cell>
                             <flux:table.cell class="text-right font-semibold">
-                                {{ config('predictor.prize_pool.revealed') ? $place['percentage'].'%' : '??' }}
+                                {{ config('predictor.prize_pool.revealed') ? '€'.$place['amount'] : '??' }}
                             </flux:table.cell>
                         </flux:table.row>
                     @endforeach
