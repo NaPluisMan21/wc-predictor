@@ -51,7 +51,7 @@
                     <table class="w-full text-sm">
                         <thead>
                             <tr class="border-b border-zinc-700 text-left text-xs font-medium uppercase text-zinc-400">
-                                <th class="pb-2">Player</th>
+                                <th class="pb-2">Player ({{ $this->fixture->predictions->count() }})</th>
                                 <th class="pb-2 text-center">Prediction</th>
                                 <th class="pb-2 text-center">Pts</th>
                             </tr>
