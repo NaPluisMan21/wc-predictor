@@ -33,6 +33,16 @@ class Fixture extends Model
         return $query->where('kickoff_at', '<=', now());
     }
 
+    public function isUpcoming(): bool
+    {
+        return $this->kickoff_at->isFuture();
+    }
+
+    public function hasKickedOff(): bool
+    {
+        return ! $this->isUpcoming();
+    }
+
     protected function kickoffLabel(): Attribute
     {
         return Attribute::make(

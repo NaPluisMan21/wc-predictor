@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\Fixture;
 use App\Models\Prediction;
 use App\Models\Stage;
 use App\Models\User;
@@ -19,15 +18,8 @@ class PredictionResults extends Component
     public function stages(): Collection
     {
         return Stage::orderBy('sort_order', 'desc')
-            ->with(['fixtures' => fn ($q) => $q->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at', 'desc')])
+            ->with(['fixtures' => fn ($q) => $q->played()->with(['homeTeam', 'awayTeam'])->orderBy('kickoff_at', 'desc')])
             ->get()
-            ->map(function (Stage $stage) {
-                $stage->setRelation('fixtures', $stage->fixtures->reject(
-                    fn (Fixture $fixture) => $fixture->kickoff_at->isFuture()
-                )->values());
-
-                return $stage;
-            })
             ->filter(fn (Stage $stage) => $stage->fixtures->isNotEmpty())
             ->values();
     }
@@ -42,7 +34,7 @@ class PredictionResults extends Component
     public function predictionsByFixture(): array
     {
         return $this->user->predictions()
-            ->whereHas('fixture', fn ($q) => $q->where('kickoff_at', '<=', now()))
+            ->whereHas('fixture', fn ($q) => $q->played())
             ->get()
             ->mapWithKeys(fn (Prediction $prediction) => [$prediction->fixture_id => [
                 'home_score' => $prediction->home_score,

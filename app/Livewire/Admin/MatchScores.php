@@ -23,7 +23,7 @@ class MatchScores extends Component
     #[Computed]
     public function fixtures(): Collection
     {
-        return Fixture::where('kickoff_at', '<=', now())
+        return Fixture::played()
             ->where(function ($q) {
                 $q->whereNull('home_score')->orWhereNull('away_score');
             })
@@ -48,7 +48,7 @@ class MatchScores extends Component
         foreach ($this->scores as $fixtureId => $score) {
             $fixture = $fixtures->get($fixtureId);
 
-            if (! $fixture || $fixture->kickoff_at->isAfter(now())) {
+            if (! $fixture || $fixture->isUpcoming()) {
                 continue;
             }
 

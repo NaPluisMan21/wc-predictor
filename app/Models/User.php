@@ -80,7 +80,7 @@ class User extends Authenticatable
         return Fixture::query()
             ->whereNotNull('home_team_id')
             ->whereNotNull('away_team_id')
-            ->where('kickoff_at', '>', now())
+            ->upcoming()
             ->whereDoesntHave('predictions', fn ($q) => $q->where('user_id', $this->id))
             ->count();
     }

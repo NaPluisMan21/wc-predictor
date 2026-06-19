@@ -75,7 +75,7 @@
                     </table>
                 @endif
 
-                @if (auth()->user()->isAdmin() && $this->fixture->kickoff_at <= now())
+                @if (auth()->user()->isAdmin() && $this->fixture->hasKickedOff())
                     <div class="flex justify-end border-t border-zinc-700 pt-4">
                         @if ($editingScore)
                             <div class="flex gap-2">

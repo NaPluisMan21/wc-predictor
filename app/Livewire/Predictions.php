@@ -23,7 +23,7 @@ class Predictions extends Component
 
     public function mount(): void
     {
-        $openFixtureIds = Fixture::where('kickoff_at', '>', now())->pluck('id');
+        $openFixtureIds = Fixture::upcoming()->pluck('id');
 
         foreach ($openFixtureIds as $fixtureId) {
             $this->predictions[$fixtureId] = ['home_score' => null, 'away_score' => null];
@@ -52,7 +52,7 @@ class Predictions extends Component
             ->map(function (Stage $stage) {
                 $stage = clone $stage;
                 $stage->setRelation('fixtures', $stage->fixtures->filter(
-                    fn (Fixture $fixture) => $fixture->kickoff_at->isFuture()
+                    fn (Fixture $fixture) => $fixture->isUpcoming()
                 )->values());
 
                 return $stage;
@@ -74,7 +74,7 @@ class Predictions extends Component
             return;
         }
 
-        $openFixtureIds = Fixture::where('kickoff_at', '>', now())->pluck('id')->all();
+        $openFixtureIds = Fixture::upcoming()->pluck('id')->all();
 
         $data = [];
 

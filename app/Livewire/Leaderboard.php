@@ -21,7 +21,7 @@ class Leaderboard extends Component
             return 0;
         }
 
-        return Fixture::where('kickoff_at', '>', now())
+        return Fixture::upcoming()
             ->where('kickoff_at', '<=', now()->addDays(2))
             ->whereNotNull('home_team_id')
             ->whereNotNull('away_team_id')
