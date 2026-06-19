@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\FixturesController;
 use App\Http\Controllers\GroupsController;
 use App\Livewire\Admin;
+use App\Livewire\Fixtures;
 use App\Livewire\Predictions;
 use App\Livewire\Questions;
 use App\Livewire\UserProfile;
@@ -16,7 +16,7 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
     Route::view('dashboard', 'dashboard')->name('dashboard');
 
-    Route::get('fixtures', FixturesController::class)->name('fixtures');
+    Route::livewire('fixtures', Fixtures::class)->name('fixtures');
 
     Route::get('groups', GroupsController::class)->name('groups');
 

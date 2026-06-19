@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\StageCode;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -20,6 +21,16 @@ class Fixture extends Model
             'home_score' => 'integer',
             'away_score' => 'integer',
         ];
+    }
+
+    public function scopeUpcoming(Builder $query): Builder
+    {
+        return $query->where('kickoff_at', '>', now());
+    }
+
+    public function scopePlayed(Builder $query): Builder
+    {
+        return $query->where('kickoff_at', '<=', now());
     }
 
     protected function kickoffLabel(): Attribute
