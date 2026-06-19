@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 class UserProfile extends Component
@@ -16,6 +17,9 @@ class UserProfile extends Component
     use InteractsWithQuestionAnswers;
 
     public User $user;
+
+    #[Url]
+    public string $tab = 'predictions';
 
     public function mount(User $user): void
     {

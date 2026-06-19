@@ -23,15 +23,16 @@ class Predictions extends Component
 
     public function mount(): void
     {
-        foreach (Fixture::pluck('id') as $fixtureId) {
+        $openFixtureIds = Fixture::where('kickoff_at', '>', now())->pluck('id');
+
+        foreach ($openFixtureIds as $fixtureId) {
             $this->predictions[$fixtureId] = ['home_score' => null, 'away_score' => null];
         }
 
-        foreach (Auth::user()->predictions as $prediction) {
+        foreach (Auth::user()->predictions()->whereIn('fixture_id', $openFixtureIds)->get() as $prediction) {
             $this->predictions[$prediction->fixture_id] = [
                 'home_score' => $prediction->home_score,
                 'away_score' => $prediction->away_score,
-                'points' => $prediction->points,
             ];
         }
     }
@@ -45,15 +46,13 @@ class Predictions extends Component
     }
 
     #[Computed]
-    public function visibleStages()
+    public function openStages()
     {
-        $editable = $this->tab === 'predict';
-
         return $this->stages
-            ->map(function (Stage $stage) use ($editable) {
+            ->map(function (Stage $stage) {
                 $stage = clone $stage;
                 $stage->setRelation('fixtures', $stage->fixtures->filter(
-                    fn (Fixture $fixture) => $fixture->kickoff_at->isFuture() === $editable
+                    fn (Fixture $fixture) => $fixture->kickoff_at->isFuture()
                 )->values());
 
                 return $stage;

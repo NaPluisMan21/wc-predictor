@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-2xl flex-col gap-8 px-1">
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-8 px-1">
     <div class="flex flex-col gap-4">
         <a href="{{ route('dashboard') }}" wire:navigate class="text-sm text-zinc-400 transition hover:text-zinc-200">
             ← {{ __('Leaderboard') }}
@@ -30,32 +30,54 @@
         </div>
     </div>
 
-    @forelse ($this->lockedSections as $section)
-        <section class="flex flex-col gap-4">
-            <flux:heading size="xl">{{ $section['title'] }}</flux:heading>
+    <nav class="flex gap-1 border-b border-zinc-700">
+        @foreach (['predictions' => __('Predictions'), 'questions' => __('Questions')] as $key => $label)
+            <button
+                type="button"
+                wire:click="$set('tab', '{{ $key }}')"
+                @class([
+                    '-mb-px cursor-pointer border-b-2 px-4 py-2 text-sm font-medium transition',
+                    'border-white text-white' => $tab === $key,
+                    'border-transparent text-zinc-400 hover:text-zinc-200' => $tab !== $key,
+                ])
+            >
+                {{ $label }}
+            </button>
+        @endforeach
+    </nav>
 
-            <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 px-5 py-2">
-                @foreach ($section['questions'] as $question)
-                    <div class="py-3" wire:key="q-{{ $question->id }}">
-                        <div class="mb-4 flex items-start justify-between gap-4">
-                            <flux:text class="text-base font-medium text-zinc-100">{{ $question->question }}</flux:text>
-                            <div class="flex shrink-0 items-center gap-2">
-                                <flux:badge size="sm" variant="outline">{{ $question->max_selections > 1 ? 'max ' : '' }}{{ $question->points * $question->max_selections }} pts</flux:badge>
+    @if ($tab === 'questions')
+        @forelse ($this->lockedSections as $section)
+            <section class="flex flex-col gap-4">
+                <flux:heading size="xl">{{ $section['title'] }}</flux:heading>
+
+                <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 px-5 py-2">
+                    @foreach ($section['questions'] as $question)
+                        <div class="py-3" wire:key="q-{{ $question->id }}">
+                            <div class="mb-4 flex items-start justify-between gap-4">
+                                <flux:text class="text-base font-medium text-zinc-100">{{ $question->question }}</flux:text>
+                                <div class="flex shrink-0 items-center gap-2">
+                                    <flux:badge size="sm" variant="outline">{{ $question->max_selections > 1 ? 'max ' : '' }}{{ $question->points * $question->max_selections }} pts</flux:badge>
+                                </div>
                             </div>
-                        </div>
 
-                        <x-question-result
-                            :question="$question"
-                            :answer="$this->answers[$question->id] ?? []"
-                            :teams="$this->teams"
-                            :players="$this->players"
-                            :stage-options="$this->stageOptions"
-                        />
-                    </div>
-                @endforeach
-            </div>
-        </section>
-    @empty
-        <flux:text class="py-12 text-center text-zinc-400">{{ __('Nothing has locked yet.') }}</flux:text>
-    @endforelse
+                            <x-question-result
+                                :question="$question"
+                                :answer="$this->answers[$question->id] ?? []"
+                                :teams="$this->teams"
+                                :players="$this->players"
+                                :stage-options="$this->stageOptions"
+                            />
+                        </div>
+                    @endforeach
+                </div>
+            </section>
+        @empty
+            <flux:text class="py-12 text-center text-zinc-400">{{ __('Nothing has locked yet.') }}</flux:text>
+        @endforelse
+    @else
+        @livewire('prediction-results', ['user' => $user])
+    @endif
+
+    @livewire('fixture-predictions-modal')
 </div>
