@@ -5,6 +5,7 @@
     'placeholder' => 'Select…',
     'searchPlaceholder' => 'Type to search…',
     'minChars' => 0,
+    'clearable' => false,
 ])
 
 <div
@@ -40,6 +41,12 @@
             this.search = '';
             this.open = false;
             $wire.set(this.wireModel, option.id);
+        },
+        clear() {
+            this.selected = null;
+            this.search = '';
+            this.open = false;
+            $wire.set(this.wireModel, null);
         },
     }"
     x-on:click.outside="open = false; search = ''"
@@ -81,6 +88,14 @@
         </div>
 
         <ul class="max-h-56 overflow-y-auto pb-1">
+            @if ($clearable)
+                <li
+                    x-on:click="clear()"
+                    :class="selected === null ? 'bg-white/10 text-white' : 'text-zinc-400 hover:bg-white/5'"
+                    class="cursor-pointer px-3 py-2 text-sm italic select-none"
+                >{{ __('— TBD —') }}</li>
+            @endif
+
             <li
                 x-show="filtered === null && minChars > 0"
                 class="px-3 py-2 text-sm text-zinc-500 select-none"

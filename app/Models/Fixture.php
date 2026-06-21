@@ -33,6 +33,16 @@ class Fixture extends Model
         return $query->where('kickoff_at', '<=', now());
     }
 
+    public function scopeKnockout(Builder $query): Builder
+    {
+        $stages = collect(StageCode::cases())
+            ->filter(fn ($stage) => ! $stage->isGroupStage())
+            ->map->value
+            ->all();
+
+        return $query->whereHas('stage', fn ($q) => $q->whereIn('code', $stages));
+    }
+
     public function isUpcoming(): bool
     {
         return $this->kickoff_at->isFuture();
@@ -57,12 +67,7 @@ class Fixture extends Model
 
     public static function knockoutStartTime(): ?CarbonInterface
     {
-        $stages = collect(StageCode::cases())
-            ->filter(fn ($stage) => ! $stage->isGroupStage())
-            ->map->value
-            ->all();
-
-        return static::whereHas('stage', fn ($q) => $q->whereIn('code', $stages))
+        return static::knockout()
             ->orderBy('kickoff_at', 'asc')
             ->first()?->kickoff_at;
     }
