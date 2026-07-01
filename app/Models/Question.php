@@ -22,6 +22,11 @@ class Question extends Model
         return $this->hasMany(Answer::class);
     }
 
+    public function correctAnswers(): HasMany
+    {
+        return $this->hasMany(CorrectAnswer::class);
+    }
+
     protected function lockAt(): Attribute
     {
         return Attribute::make(get: fn () => $this->section->lockAt());

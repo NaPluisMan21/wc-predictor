@@ -37,7 +37,7 @@
                     @foreach ($this->entries as $rank => $user)
                         @php
                             $champion = $user->champion;
-                            $score = $user->predictions_sum_points ?? 0;
+                            $score = ($user->predictions_sum_points ?? 0) + ($user->answers_sum_points ?? 0);
                             $isTied = $score === $prevScore;
                             $prevScore = $score;
                         @endphp
@@ -63,7 +63,7 @@
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-right font-mono font-semibold tabular-nums text-zinc-300">
-                                {{ $user->predictions_sum_points ?? 0 }}
+                                {{ $score }}
                             </td>
                         </tr>
                     @endforeach

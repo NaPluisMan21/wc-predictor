@@ -60,6 +60,7 @@ trait InteractsWithQuestionAnswers
                 'numeric_answer' => null,
                 'stage_id' => '',
                 'team_ids' => array_fill(0, max($question->max_selections, 1), ''),
+                'correct_team_ids' => [],
                 'points' => null,
             ];
         }
@@ -79,6 +80,7 @@ trait InteractsWithQuestionAnswers
                     $teamIds[$i] = $id;
                 }
                 $answers[$question->id]['team_ids'] = $teamIds;
+                $answers[$question->id]['correct_team_ids'] = $rows->where('points', '>', 0)->pluck('team_id')->all();
                 $gradedRows = $rows->whereNotNull('points');
                 $answers[$question->id]['points'] = $gradedRows->isNotEmpty() ? $gradedRows->sum('points') : null;
             } else {

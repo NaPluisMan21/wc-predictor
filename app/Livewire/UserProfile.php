@@ -66,7 +66,7 @@ class UserProfile extends Component
     #[Computed]
     public function totalPoints(): int
     {
-        return (int) $this->user->predictions()->sum('points');
+        return (int) ($this->user->predictions()->sum('points') + $this->user->answers()->sum('points'));
     }
 
     #[Computed]
@@ -74,8 +74,15 @@ class UserProfile extends Component
     {
         $entries = User::visible()
             ->withSum('predictions', 'points')
-            ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
+            ->withSum('answers', 'points')
+            ->where(function ($query) {
+                $query
+                    ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
+                    ->orWhereHas('answers', fn ($q) => $q->whereNotNull('points'));
+            })
             ->get();
+
+        $total = fn (User $u) => ($u->predictions_sum_points ?? 0) + ($u->answers_sum_points ?? 0);
 
         $entry = $entries->firstWhere('id', $this->user->id);
 
@@ -84,7 +91,7 @@ class UserProfile extends Component
         }
 
         return 1 + $entries
-            ->filter(fn (User $u) => ($u->predictions_sum_points ?? 0) > ($entry->predictions_sum_points ?? 0))
+            ->filter(fn (User $u) => $total($u) > $total($entry))
             ->count();
     }
 

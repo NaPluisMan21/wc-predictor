@@ -8,4 +8,5 @@
     --color-surface: rgba(255, 255, 255, 0.06);
     --color-surface-border: rgba(255, 255, 255, 0.12);
     --color-perfect: #4ade80;
+    --color-wrong: #f87171;
 }

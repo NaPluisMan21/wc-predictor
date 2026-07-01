@@ -57,11 +57,17 @@ class Leaderboard extends Component
     {
         return User::visible()
             ->withSum('predictions', 'points')
+            ->withSum('answers', 'points')
             ->with('champion')
-            ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
-            ->orderByDesc('predictions_sum_points')
-            ->orderBy('username', 'asc')
-            ->get();
+            ->where(function ($query) {
+                $query
+                    ->whereHas('predictions', fn ($q) => $q->whereNotNull('points'))
+                    ->orWhereHas('answers', fn ($q) => $q->whereNotNull('points'));
+            })
+            ->get()
+            ->sortBy('username')
+            ->sortByDesc(fn (User $user) => ($user->predictions_sum_points ?? 0) + ($user->answers_sum_points ?? 0))
+            ->values();
     }
 
     #[Computed]
