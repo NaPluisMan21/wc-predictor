@@ -18,31 +18,29 @@
 
         @php $editable = $tab === 'questions'; @endphp
 
-        @forelse ($this->visibleSections as $section)
-            <section class="flex flex-col gap-4">
-                <div class="flex items-baseline justify-between gap-4">
-                    <flux:heading size="xl">{{ $section['title'] }}</flux:heading>
-                    @if ($editable && $section['deadline'])
-                        <flux:text class="shrink-0 text-sm text-zinc-400">
-                            {{ __('Locks') }}
-                            {{ $section['deadline']->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
-                        </flux:text>
-                    @endif
-                </div>
+        @if ($editable)
+            @forelse ($this->visibleSections as $section)
+                <section class="flex flex-col gap-4">
+                    <div class="flex items-baseline justify-between gap-4">
+                        <flux:heading size="xl">{{ $section['title'] }}</flux:heading>
+                        @if ($section['deadline'])
+                            <flux:text class="shrink-0 text-sm text-zinc-400">
+                                {{ __('Locks') }}
+                                {{ $section['deadline']->timezone('Europe/Amsterdam')->format('D j M · H:i') }}
+                            </flux:text>
+                        @endif
+                    </div>
 
-                <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 px-5 py-2">
-                @foreach ($section['questions'] as $question)
-                    @php $answer = $answers[$question->id] ?? []; @endphp
-
-                    <div class="py-3" wire:key="q-{{ $question->id }}">
-                        <div class="mb-4 flex items-start justify-between gap-4">
-                            <flux:text class="text-base font-medium text-zinc-100">{{ $question->question }}</flux:text>
-                            <div class="flex shrink-0 items-center gap-2">
-                                <flux:badge size="sm" variant="outline">{{ $question->max_selections > 1 ? 'max ' : '' }}{{ $question->points * $question->max_selections }} pts</flux:badge>
+                    <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 px-5 py-2">
+                    @foreach ($section['questions'] as $question)
+                        <div class="py-3" wire:key="q-{{ $question->id }}">
+                            <div class="mb-4 flex items-start justify-between gap-4">
+                                <flux:text class="text-base font-medium text-zinc-100">{{ $question->question }}</flux:text>
+                                <div class="flex shrink-0 items-center gap-2">
+                                    <flux:badge size="sm" variant="outline">{{ $question->max_selections > 1 ? 'max ' : '' }}{{ $question->points * $question->max_selections }} pts</flux:badge>
+                                </div>
                             </div>
-                        </div>
 
-                        @if ($editable)
                             @if ($question->type === \App\Enums\QuestionType::Team && $question->max_selections > 1)
                                 @php $teamOptions = $this->teams->map(fn ($t) => ['id' => $t->id, 'label' => $t->name])->values()->all(); @endphp
                                 <div class="grid gap-2 sm:grid-cols-2">
@@ -92,24 +90,16 @@
                                     @endforeach
                                 </flux:select>
                             @endif
-                        @else
-                            <x-question-result
-                                :question="$question"
-                                :answer="$answer"
-                                :teams="$this->teams"
-                                :players="$this->players"
-                                :stage-options="$this->stageOptions"
-                            />
-                        @endif
+                        </div>
+                    @endforeach
                     </div>
-                @endforeach
-                </div>
-            </section>
-        @empty
-            <flux:text class="py-12 text-center text-zinc-400">
-                {{ $editable ? __('No questions are open right now.') : __('Nothing has locked yet.') }}
-            </flux:text>
-        @endforelse
+                </section>
+            @empty
+                <flux:text class="py-12 text-center text-zinc-400">{{ __('No questions are open right now.') }}</flux:text>
+            @endforelse
+        @else
+            <livewire:questions.results :user="auth()->user()" />
+        @endif
     </div>
 
     @if ($editable && $this->questions->contains(fn ($q) => $q->lock_at?->isFuture() ?? true))

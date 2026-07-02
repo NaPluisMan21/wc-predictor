@@ -46,5 +46,4 @@
             @endif
         </flux:text>
     @endif
-    <x-fixture.points-badge :points="$answer['points'] ?? null" suffix=" pts" />
 </div>

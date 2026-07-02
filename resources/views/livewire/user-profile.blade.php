@@ -47,34 +47,7 @@
     </nav>
 
     @if ($tab === 'questions')
-        @forelse ($this->lockedSections as $section)
-            <section class="flex flex-col gap-4">
-                <flux:heading size="xl">{{ $section['title'] }}</flux:heading>
-
-                <div class="rounded-lg border border-zinc-700 bg-zinc-800/50 px-5 py-2">
-                    @foreach ($section['questions'] as $question)
-                        <div class="py-3" wire:key="q-{{ $question->id }}">
-                            <div class="mb-4 flex items-start justify-between gap-4">
-                                <flux:text class="text-base font-medium text-zinc-100">{{ $question->question }}</flux:text>
-                                <div class="flex shrink-0 items-center gap-2">
-                                    <flux:badge size="sm" variant="outline">{{ $question->max_selections > 1 ? 'max ' : '' }}{{ $question->points * $question->max_selections }} pts</flux:badge>
-                                </div>
-                            </div>
-
-                            <x-question-result
-                                :question="$question"
-                                :answer="$this->answers[$question->id] ?? []"
-                                :teams="$this->teams"
-                                :players="$this->players"
-                                :stage-options="$this->stageOptions"
-                            />
-                        </div>
-                    @endforeach
-                </div>
-            </section>
-        @empty
-            <flux:text class="py-12 text-center text-zinc-400">{{ __('Nothing has locked yet.') }}</flux:text>
-        @endforelse
+        <livewire:questions.results :$user :key="'results-'.$user->id" />
     @else
         @livewire('prediction-results', ['user' => $user])
     @endif
