@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Fixture;
 use App\Models\Stage;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Layout;
@@ -13,6 +14,13 @@ class Fixtures extends Component
 {
     #[Url]
     public string $tab = 'upcoming';
+
+    public function mount(): void
+    {
+        if (! request()->has('tab')) {
+            $this->tab = Fixture::upcoming()->exists() ? 'upcoming' : 'results';
+        }
+    }
 
     #[Computed]
     public function upcomingStages()

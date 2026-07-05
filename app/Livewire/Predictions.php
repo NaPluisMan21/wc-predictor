@@ -25,6 +25,10 @@ class Predictions extends Component
     {
         $openFixtureIds = Fixture::upcoming()->pluck('id');
 
+        if (! request()->has('tab')) {
+            $this->tab = $openFixtureIds->isNotEmpty() ? 'predict' : 'results';
+        }
+
         foreach ($openFixtureIds as $fixtureId) {
             $this->predictions[$fixtureId] = ['home_score' => null, 'away_score' => null];
         }

@@ -29,6 +29,11 @@ class Questions extends Component
 
     public function mount(): void
     {
+        if (! request()->has('tab')) {
+            $hasOpenQuestions = $this->questions->contains(fn (Question $q) => $q->lock_at?->isFuture() ?? true);
+            $this->tab = $hasOpenQuestions ? 'questions' : 'results';
+        }
+
         $this->answers = $this->buildAnswers(Auth::user(), $this->questions);
     }
 
