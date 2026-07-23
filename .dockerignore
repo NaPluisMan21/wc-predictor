@@ -26,6 +26,9 @@
 .phpunit.cache
 .phpunit.result.cache
 phpunit.xml
+/docs
+README.md
+CLAUDE.md
 /.idea
 /.vscode
 /.zed
